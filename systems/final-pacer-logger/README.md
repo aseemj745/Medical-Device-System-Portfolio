@@ -1,0 +1,67 @@
+# Final Pacer Logger
+
+[← Back to overview](../../README.md)
+
+**In one sentence:** a jig with a camera and a programming wand that photographs each sterile pacemaker box, reads the label with OCR and barcode scanning, reads the device inside wirelessly, and only passes the box if the label, the barcode and the device all agree.
+
+![What the logger camera sees](../../images/pacer-logger/label-camera-view.jpg)
+*The camera's view of a box label. Serial number, lot number and barcode are hidden here; the logger reads them.*
+
+| | |
+|---|---|
+| **Status** | In production since April 2026 |
+| **Built with** | Python · OpenCV · EasyOCR · pyzbar · pySerial · openpyxl · the wand driver from the [Pacemaker Tester](../pacemaker-tester/) |
+| **Size** | ~500 lines of Python + the shared wand driver |
+| **In production** | ~180 boxes verified and 182 label photos stored in the first two weeks |
+
+---
+
+## Why it was needed
+
+The last step before shipping is the riskiest place for a mix‑up: a box whose label does not match the device inside, or a device that was not returned to its shipping settings. Checking by eye and by hand‑written log is slow and depends on the person doing it.
+
+## The jig
+
+The programming wand is mounted on top of the jig. The operator slides a sealed box underneath, and the camera faces the label on the box side. Nothing is opened: the wand reads the pacemaker through the packaging.
+
+## How one box is checked
+
+```mermaid
+flowchart TD
+  S["Start the batch with its lot number"] --> P["Box placed in the jig · operator presses SPACE"]
+  P --> CAP["Photo saved with a time stamp"]
+  CAP --> INT["Wand reads the device<br/>(up to 4 attempts)"]
+  CAP --> OCR["Image clean‑up → OCR + barcode"]
+  OCR --> EX["Pick out serial, lot, model,<br/>expiry date, manufacturing date"]
+  INT --> CMP{"Everything matches?"}
+  EX --> CMP
+  CMP -->|"yes"| PASS["PASS"]
+  CMP -->|"no"| FAIL["FAIL + list of the failed conditions"]
+  PASS --> LOG["One Excel row: label data, device data,<br/>photo file name, result"]
+  FAIL --> LOG
+  LOG -->|"R = retest"| RT["Re‑check and overwrite the same row"]
+```
+
+**PASS needs all of:**
+- serial on the label text = serial in the barcode = serial read from the device
+- lot on the label = the batch the operator started
+- battery in range
+- the device in its shipping settings (mode, amplitude, pulse width, sensitivity, rate, polarities, and AV delays for dual chamber)
+
+### Reading a small printed label reliably
+
+- **Image clean‑up:** contrast and brightness lift, noise filter, sharpening, histogram equalisation, then a crop to the label band and a 3× enlargement before OCR.
+- **Text repair:** OCR confuses look‑alike characters, so the lot number is cleaned with rules (O→0, I→1, S→5, Z→7, Q→0) and must match the lot format.
+- **Cross‑checks:** the serial is accepted only if the label text and the barcode agree.
+
+---
+
+## Code structure
+
+| Part | Job |
+|---|---|
+| `FINAL_PACER_LOGGING.py` | Camera loop and keys (SPACE capture, R retest, ESC exit), OCR, barcode, field extraction, pass rules, Excel logging |
+| `serial_SMARTE_DR_wrapper.py`, `serial_crc_wrapper.py`, `Buffer_IO.py` | Shared wand driver: reads and decodes every device setting |
+| `START-PM-TESTER.bat` + `start_pm.ps1` | Launcher with instructions: `start <lot number>` |
+
+**Output:** one master `PACER_LOG.xlsx` (27 columns: date, time, photo name, label fields, every device setting, result) and a `PACER CAPTURE LOG` folder with every label photo, so any shipped box can be traced back to its picture.

@@ -1,0 +1,67 @@
+# This repository is DOCUMENTATION ONLY.
+# These patterns stop source code, design files and production data from being
+# committed by accident. Remove a line only if you are sure you want that file type public.
+
+# Source code and firmware
+*.py
+*.pyc
+*.ino
+*.c
+*.h
+*.s
+*.asm
+*.hex
+*.bin
+*.ps1
+*.bat
+
+# PCB and schematic design files
+*.PcbDoc
+*.SchDoc
+*.PrjPcb
+*.PrjPcbStructure
+*.PcbLib
+*.SchLib
+*.OutJob
+*.DSN
+*.dsn
+*.brd
+*.opj
+*.Gbr
+*.GTL
+*.GBL
+*.GTO
+*.GBO
+*.GTS
+*.GBS
+*.GTP
+*.GBP
+*.GM
+*.DRR
+*.TXT
+*.drc
+
+# Production data, logs, documents and archives
+*.xlsx
+*.xls
+*.csv
+*.iex
+*.log
+*.LOG
+*.doc
+*.docx
+*.pdf
+*.zip
+*.7z
+*.rar
+
+# Tool and OS clutter
+.idea/
+.vscode/
+.venv*/
+venv/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
