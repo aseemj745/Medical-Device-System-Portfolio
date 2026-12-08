@@ -55,6 +55,9 @@
 *.7z
 *.rar
 
+# Exception: the cleaned sample QC forms (format line removed, tolerances hidden) ARE published
+!sample-reports/**/*.xlsx
+
 # Tool and OS clutter
 .idea/
 .vscode/

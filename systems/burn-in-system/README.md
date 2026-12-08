@@ -105,6 +105,21 @@ flowchart TD
 - **New devices are protected.** A device that has never had a full run cannot be re‑run on its own, so day counts stay correct.
 - **Instrument recovery.** If the USB function generator drops out, the script reconnects it and retries before giving up on that device.
 
+### What the logs look like
+
+<table>
+<tr>
+<td width="50%"><img src="../../images/reports/burn-in-master-top.png" alt="Burn-in master sheet"></td>
+<td width="50%"><img src="../../images/reports/burn-in-j4-13-8820.png" alt="Burn-in log for one pacemaker"><br><br><img src="../../images/reports/burn-in-j2-25-747.png" alt="Burn-in log for a dual-chamber pacemaker"></td>
+</tr>
+<tr>
+<td>The master sheet: one row per channel, Day 1 … Day 10 PASS/FAIL, failures in red</td>
+<td>One log per pacemaker, a column per day. Top: an 8820 that starts failing on day 2. Bottom: a dual‑chamber 747 with its atrium and ventricle in one file</td>
+</tr>
+</table>
+
+Tolerances are printed on the real logs for the operator and hidden in these copies. **[See all burn‑in sample files →](../../sample-reports/#burn-in-system-one-master-sheet--one-log-per-pacemaker)**
+
 ---
 
 ## Code structure

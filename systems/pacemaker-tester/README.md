@@ -152,22 +152,12 @@ The PC drives the tester board with short, human‑readable text commands, so ev
 ![Pacemaker tester GUI](../../images/gui/pacemaker-tester-gui.png)
 *GUI launcher v1.0: choose tests per model, launch either station, see both outputs side by side.*
 
-### Sample report (from the anonymised template)
+### Sample report
 
-| Test | Set value | Observed |
-|---|---|---|
-| Found in shipping mode | OK / FAIL | OK |
-| Bipolar amplitude, bipolar mode (V) | 3.6 | 3.44 |
-| Bipolar amplitude, unipolar output (leakage) | 0 | 0 |
-| Rate (ppm) | 70 | 69.69 |
-| Sensitivity, bipolar (mV) | 1.5 | 1.8 |
-| Lead impedance (Ω) | 500 | 549 |
-| Pulse width (ms) | 0.4 | 0.39 |
-| Magnet rate (ppm) | 96 | 95.82 |
-| Noise, pace count at 11 Hz | count | 5 |
-| Slew rate | 0.5 – 3.0 | 2 |
-| Rate response (ppm) | > 70 | 90.51 |
-| **Final result** | | **PASS** |
+![Real QC1 form for the Pinnacle 8820, tolerances hidden](../../images/reports/qc1-8820-pacemaker-t1.png)
+*One real day on Tester 1: one column per device, failures in red, and a failed device re‑tested in the next column. The real form prints a tolerance next to every set value so the operator can compare each reading; this copy shows "hidden" instead.*
+
+**[See the forms for every model (8820, 297, 747R MVP) →](../../sample-reports/#pacemaker-tester-qc1-one-form-per-model)**
 
 ---
 

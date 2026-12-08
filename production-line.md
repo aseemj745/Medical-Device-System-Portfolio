@@ -37,7 +37,7 @@ Two helper tools work alongside this line:
 | By hand | With these systems |
 |---|---|
 | An operator reads numbers off an oscilloscope screen | The computer reads the instrument directly |
-| Values are written on paper forms, then typed in | Every value is saved straight into an Excel record |
+| Values are written on paper forms, then typed in | Every value is saved straight into an Excel record ([see real examples](sample-reports/)) |
 | Easy to skip a step or misread a value | Every test runs in the same order, every time |
 | One device at a time inside the oven means opening the door | 128 devices are checked through relays, oven closed |
 | A wrong label could reach a box | The label and the device must match, or the box fails |

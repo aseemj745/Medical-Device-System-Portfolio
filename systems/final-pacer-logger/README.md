@@ -5,13 +5,13 @@
 **In one sentence:** a jig with a camera and a programming wand that photographs each sterile pacemaker box, reads the label with OCR and barcode scanning, reads the device inside wirelessly, and only passes the box if the label, the barcode and the device all agree.
 
 ![What the logger camera sees](../../images/pacer-logger/label-camera-view.jpg)
-*The camera's view of a box label. Serial number, lot number and barcode are hidden here; the logger reads them.*
+*The camera's view of a box label. Serial number, lot number, barcode, expiry and manufacturing dates are hidden here; the logger reads them.*
 
 | | |
 |---|---|
 | **Status** | In production since April 2026 |
 | **Built with** | Python · OpenCV · EasyOCR · pyzbar · pySerial · openpyxl · the wand driver from the [Pacemaker Tester](../pacemaker-tester/) |
-| **Size** | ~500 lines of Python + the shared wand driver |
+| **Size** | ~500 lines of Python for the logger + ~380 for the GUI, plus the shared wand driver |
 | **In production** | ~180 boxes verified and 182 label photos stored in the first two weeks |
 
 ---
@@ -60,8 +60,19 @@ flowchart TD
 
 | Part | Job |
 |---|---|
+| `main.py` | GUI v1.0 "Pre‑Shipping Verification" (Tkinter): lot number entry, Start / Stop, Capture and Retest buttons, live camera pane, colour‑coded output log. It runs the logger as a separate process and shows its camera frames and messages |
 | `FINAL_PACER_LOGGING.py` | Camera loop and keys (SPACE capture, R retest, ESC exit), OCR, barcode, field extraction, pass rules, Excel logging |
 | `serial_SMARTE_DR_wrapper.py`, `serial_crc_wrapper.py`, `Buffer_IO.py` | Shared wand driver: reads and decodes every device setting |
-| `START-PM-TESTER.bat` + `start_pm.ps1` | Launcher with instructions: `start <lot number>` |
+| `build.bat` + `PreShippingVerification.spec` | Packages the GUI as one Windows `.exe` with PyInstaller; the test logic ships next to it as an encrypted file |
+| `START-PM-TESTER.bat` + `start_pm.ps1` | Console launcher with instructions: `start <lot number>` |
+
+---
+
+## Deployment
+
+![Final Pacer Logger GUI](../../images/gui/final-pacer-logger-gui.png)
+*GUI v1.0 at start‑up: type the batch's lot number and press Start, and the live camera appears on the right. Then press SPACE (or Capture) for each box and R to retest the last one. Results stream into the output log on the left.*
 
 **Output:** one master `PACER_LOG.xlsx` (27 columns: date, time, photo name, label fields, every device setting, result) and a `PACER CAPTURE LOG` folder with every label photo, so any shipped box can be traced back to its picture.
+
+**[See a 23‑box sample of the log, with the matching label photos →](../../sample-reports/#final-pacer-logger-one-row-for-every-box)**

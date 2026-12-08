@@ -124,12 +124,9 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 ![Circuit tester GUI](../../images/gui/circuit-tester-gui.png)
 *GUI launcher v1.0: tests per model (the sensitivity button opens value selection), two live output panes.*
 
-### Sample report (from the anonymised template)
+### Sample report
 
-| Section | Example rows | Result |
-|---|---|---|
-| Test 1 · Amplitude & leakage | 3 amplitudes × 2 configurations × A and V, leakage, current | PASS |
-| Test 2 · Sensitivity | 3 levels × 2 configurations × A and V, current | PASS |
-| Test 3 · Emergency pacing | Amplitude A/V, rate, pulse width A/V, current | PASS |
-| Test 4 · Rate | Rate, low‑energy impedance A/V, low‑energy current | PASS |
-| … up to Test 13 · AV delay | 3 pacing delays, sensing delay, tracking, current | PASS |
+![First three test sections of a real 297 circuit form](../../images/reports/qc2-297-circuit-t2-top.png)
+*A real day on Tester 2, first 3 of 12 sections. Two circuits fail sensitivity and carry on. The last circuit has no emergency‑pacing output, so the safety stop ends its run. The real form prints a tolerance next to every set value for the operator; this copy shows "hidden" instead.*
+
+**[See the full forms for every model (8820, 297, 747R MVP) →](../../sample-reports/#circuit-tester-qc2-one-form-per-model)**
