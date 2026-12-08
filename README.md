@@ -1,6 +1,6 @@
 # Medical Device Test & Production Systems
 
-**Aseem Jain** · Electronics & Test Automation Engineer · Implantable pacemakers
+**Aseem Jain** · Research and Development Engineer · Implantable pacemakers
 <!-- TODO: add your LinkedIn / email / location here -->
 
 I design the electronics and write the software that test implantable pacemakers on a real production line: automated test benches, a 128‑channel burn‑in system, label‑traceability tools, and the PCBs behind them. Everything in this portfolio is **running in production or was fabricated and tested** at Shree Pacetronix Ltd., Indore, India.
