@@ -21,7 +21,7 @@
 | **Capacity** | 4 ports × 32 channels = 128 channels (a dual‑chamber pacemaker uses two: atrium and ventricle) |
 | **Built with** | Python · PyVISA · PyUSB · pySerial · openpyxl · Arduino Nano firmware · 2 custom PCBs · compiled to one `.exe` with Nuitka |
 | **Size** | ~1,300 lines of Python + ~180 lines of firmware |
-| **In production** | 688 pacemakers logged, about 2,800 automated daily checks |
+| **In production** | Daily automated checks for every pacemaker in burn‑in (1000+ pacemakers tested across the systems) |
 
 ---
 
@@ -110,15 +110,15 @@ flowchart TD
 <table>
 <tr>
 <td width="50%"><img src="../../images/reports/burn-in-master-top.png" alt="Burn-in master sheet"></td>
-<td width="50%"><img src="../../images/reports/burn-in-j4-13-8820.png" alt="Burn-in log for one pacemaker"><br><br><img src="../../images/reports/burn-in-j2-25-747.png" alt="Burn-in log for a dual-chamber pacemaker"></td>
+<td width="50%"><img src="../../images/reports/burn-in-j4-13-sc.png" alt="Burn-in log for one pacemaker"><br><br><img src="../../images/reports/burn-in-j2-25-dc.png" alt="Burn-in log for a dual-chamber pacemaker"></td>
 </tr>
 <tr>
 <td>The master sheet: one row per channel, Day 1 … Day 10 PASS/FAIL, failures in red</td>
-<td>One log per pacemaker, a column per day. Top: an 8820 that starts failing on day 2. Bottom: a dual‑chamber 747 with its atrium and ventricle in one file</td>
+<td>One log per pacemaker, a column per day. Top: a single‑chamber pacemaker that starts failing on day 2. Bottom: a dual‑chamber pacemaker with its atrium and ventricle in one file</td>
 </tr>
 </table>
 
-Tolerances are printed on the real logs for the operator and hidden in these copies. **[See all burn‑in sample files →](../../sample-reports/#burn-in-system-one-master-sheet--one-log-per-pacemaker)**
+These samples keep the real log layout with placeholder data: every value, serial number and model name is changed, and tolerances are hidden. **[See all burn‑in sample files →](../../sample-reports/#burn-in-system-one-master-sheet--one-log-per-pacemaker)**
 
 ---
 

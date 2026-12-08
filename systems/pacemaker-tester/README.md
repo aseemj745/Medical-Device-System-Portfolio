@@ -149,7 +149,7 @@ The PC drives the tester board with short, human‑readable text commands, so ev
 3. Choose the model, stage and tests, then press *Launch T1* or *Launch T2*. On the development PC the same run can be started from source, e.g. `TESTER_PM_PINNR.py t1 3 all`.
 4. Watch live results; at the end the console prints PASS or the list of failed tests, and the jig moves to the loading position.
 
-**Output:** one Excel file per day, per model, per station (e.g. `09-04-2026_8820_T1.xlsx`) in the station's log folder, plus a backup copy. Each device is one column; failed values are shown in red.
+**Output:** one Excel file per day, per model, per station (`DD-MM-YYYY_MODEL_T1.xlsx` or `_T2`) in the station's log folder, plus a backup copy. Each device is one column; failed values are shown in red.
 
 ![Pacemaker tester GUI](../../images/gui/pacemaker-tester-gui.png)
 *GUI launcher v1.0: choose tests per model, launch either station, see both outputs side by side.*
@@ -170,10 +170,10 @@ The production PC never holds the source. Its folder contains only:
 
 ### Sample report
 
-![Real QC1 form for the Pinnacle 8820, tolerances hidden](../../images/reports/qc1-8820-pacemaker-t1.png)
-*One real day on Tester 1: one column per device, failures in red, and a failed device re‑tested in the next column. The real form prints a tolerance next to every set value so the operator can compare each reading; this copy shows "hidden" instead.*
+![QC1 form for a single chamber pacemaker, placeholder data](../../images/reports/qc1-single-chamber-t1.png)
+*A QC1 form in the real production layout, filled with placeholder data: one column per device, failures in red, and a failed device re‑tested in the next column. The real form prints a tolerance next to every set value so the operator can compare each reading; the sample shows "hidden" instead.*
 
-**[See the forms for every model (8820, 297, 747R MVP) →](../../sample-reports/#pacemaker-tester-qc1-one-form-per-model)**
+**[See the sample forms for every pacemaker type →](../../sample-reports/#pacemaker-tester-qc1-one-form-per-pacemaker-type)**
 
 ---
 
@@ -192,4 +192,4 @@ The production PC never holds the source. Its folder contains only:
 | 3.1 V battery variant | Same tester; battery limits chosen automatically from the serial‑number range |
 | Experiment: binary‑search sensitivity | A faster way to find the sensing threshold by halving the search range; kept as an experiment |
 
-**In production:** 91 full test runs across both stations in a two‑day sample of the logs (9–11 April 2026).
+**In production** on both stations: 1000+ pacemakers tested.

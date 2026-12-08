@@ -6,7 +6,7 @@
 I design the electronics and write the software that test implantable pacemakers on a real production line: automated test benches, a 128‑channel burn‑in system, label‑traceability tools, and the PCBs behind them. Everything in this portfolio is **running in production or was fabricated and tested** at Shree Pacetronix Ltd., Indore, India.
 
 > **Documentation only.** This repository explains what each system does and how it is built.
-> It contains **no source code, design files or test limits**. The [sample reports](sample-reports/) are real production files, published with the document‑control line removed and tolerances, battery voltages, lot numbers and dates hidden. **Every serial number shown is a placeholder** (`SN-01` …).
+> It contains **no source code, design files or test limits**. The [sample reports](sample-reports/) show the exact formats the testers write, filled with **placeholder data**: every value, serial number, model name and date is anonymized or changed, and tolerances are hidden. **They are not real test data.**
 
 ![Pacemaker auto-test bench: two test stations sharing one PC](images/benches/pacemaker-test-bench.jpg)
 
@@ -33,15 +33,13 @@ New to pacemakers? Start with **[How a pacemaker is built, and where my tools ch
 | [**Battery Tester**](systems/battery-tester/) | 16‑channel drain test for incoming pacemaker batteries, lot by lot | In use |
 | [**Device Log Converter**](systems/log-converter/) | Unpacks nested ZIP archives of device logs and merges them into one Excel master | In use |
 | [**Hardware designs**](hardware/) | 15 PCBs: tester boards, burn‑in boards, programming wand, BLE pacer, DBS test board, ASIC jig and more | Fabricated / designed |
-| [**Sample reports**](sample-reports/) | Real Excel files written by the testers and the shipping logger, for every model, with failures in red | 11 files to download |
+| [**Sample reports**](sample-reports/) | Excel files in the exact format the testers and the shipping logger write, for every pacemaker type, with failures in red (placeholder data) | 11 files to download |
 
 ### By the numbers
-*Counted from copies of the production logs, March – April 2026.*
 
-- **584** full circuit tests on the Circuit Tester in 5 weeks
-- **688** pacemakers through automated burn‑in, about **2,800** daily checks recorded
-- **~180** boxes label‑verified in the first two weeks of the Final Pacer Logger
-- **3** pacemaker models × **4** production stages on one test platform
+- **1000+** pacemakers tested
+- **400+** circuits tested
+- **3** pacemaker types × **4** production stages on one test platform
 <!-- TODO: add before/after numbers, e.g. "minutes per device: X by hand → Y automated" -->
 
 ---
@@ -117,8 +115,8 @@ Details for each system: [Pacemaker Tester](systems/pacemaker-tester/#release-to
 <td><a href="systems/burn-in-system/#how-it-evolved"><img src="images/burn-in/burn-in-v1-control-board.jpg" alt="First burn-in control board"></a><br><b>Burn‑in version 1</b>: the first control board, later replaced by relays</td>
 </tr>
 <tr>
-<td><a href="sample-reports/#pacemaker-tester-qc1-one-form-per-model"><img src="images/reports/qc1-8820-pacemaker-t1.png" alt="QC1 Excel form written by the Pacemaker Tester"></a><br><b>Pacemaker Tester report</b>: one column per device, failures in red</td>
-<td><a href="sample-reports/#burn-in-system-one-master-sheet--one-log-per-pacemaker"><img src="images/reports/burn-in-master-top.png" alt="Burn-in master sheet"></a><br><b>Burn‑in master sheet</b>: Day 1 … Day 10 for every channel</td>
+<td><a href="sample-reports/#pacemaker-tester-qc1-one-form-per-pacemaker-type"><img src="images/reports/qc1-single-chamber-t1.png" alt="QC1 Excel form written by the Pacemaker Tester"></a><br><b>Pacemaker Tester report</b>: one column per device, failures in red (placeholder data)</td>
+<td><a href="sample-reports/#burn-in-system-one-master-sheet--one-log-per-pacemaker"><img src="images/reports/burn-in-master-top.png" alt="Burn-in master sheet"></a><br><b>Burn‑in master sheet</b>: Day 1 … Day 10 for every channel (placeholder data)</td>
 </tr>
 </table>
 
@@ -184,4 +182,4 @@ images/                      ← photos, PCB renders, GUI screenshots, report pr
 - The burn‑in external board was co‑designed with a colleague (initials RS on the silkscreen).
 <!-- TODO: confirm the credits above and add names if you want -->
 
-<sub>Photos and screenshots are shown with identifying details (serial numbers, lot numbers, barcodes, documents) removed. The sample reports keep model numbers; serial numbers are replaced by placeholders, and tolerances, battery voltages, lot numbers, dates and document‑control numbers are hidden.</sub>
+<sub>Photos and screenshots are shown with identifying details (serial numbers, lot numbers, barcodes, documents) removed. The sample reports use the production formats with placeholder data only: every value, serial number, model name, date and time is anonymized or changed, and tolerances, battery voltages, lot numbers and document‑control numbers are hidden. They are not real test data.</sub>

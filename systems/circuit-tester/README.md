@@ -13,7 +13,7 @@
 | **Devices** | Single‑chamber circuits (8820, 297) and dual‑chamber circuits (747R MVP) |
 | **Built with** | Python · PyVISA · pySerial · PyUSB · Nordic PPK2 API · threading · openpyxl · shared Arduino firmware · compiled to one `.exe` with Nuitka |
 | **Size** | ~8,300 lines of Python (shares the firmware and device link with the [Pacemaker Tester](../pacemaker-tester/)) |
-| **In production** | 584 full test runs, 9 March – 13 April 2026 |
+| **In production** | 400+ circuits tested |
 
 ---
 
@@ -122,7 +122,7 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 2. In **Circuit Tester.exe**, choose the model and tests and press *Launch T1* or *Launch T2*. On the development PC the same run can be started from source, e.g. `TESTER_CKT_DR_MVP.py t1 all`.
 3. Each test prints its values, current draw and PASS/FAIL; the end shows "ALL TESTS PASSED" or the failed test names.
 
-**Output:** one Excel file per day, per model, per station (e.g. `01-04-2026_297_T1.xlsx`), one column per circuit, with a PASS/FAIL row and a time stamp for every test section.
+**Output:** one Excel file per day, per model, per station (`DD-MM-YYYY_MODEL_T1.xlsx` or `_T2`), one column per circuit, with a PASS/FAIL row and a time stamp for every test section.
 
 ![Circuit tester GUI](../../images/gui/circuit-tester-gui.png)
 *GUI launcher v1.0: tests per model (the sensitivity button opens value selection), two live output panes.*
@@ -156,7 +156,7 @@ The production PC never holds the source. Its folder contains only:
 
 ### Sample report
 
-![First three test sections of a real 297 circuit form](../../images/reports/qc2-297-circuit-t2-top.png)
-*A real day on Tester 2, first 3 of 12 sections. Two circuits fail sensitivity and carry on. The last circuit has no emergency‑pacing output, so the safety stop ends its run. The real form prints a tolerance next to every set value for the operator; this copy shows "hidden" instead.*
+![First three test sections of a circuit form, placeholder data](../../images/reports/qc2-single-chamber-rr-circuit-t2-top.png)
+*A circuit form in the real production layout, filled with placeholder data: first 3 of 12 sections. Two circuits fail sensitivity and carry on. The last circuit has no emergency‑pacing output, so the safety stop ends its run. The real form prints a tolerance next to every set value for the operator; the sample shows "hidden" instead.*
 
-**[See the full forms for every model (8820, 297, 747R MVP) →](../../sample-reports/#circuit-tester-qc2-one-form-per-model)**
+**[See the full sample forms for every pacemaker type →](../../sample-reports/#circuit-tester-qc2-one-form-per-pacemaker-type)**

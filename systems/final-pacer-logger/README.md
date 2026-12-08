@@ -12,7 +12,7 @@
 | **Status** | In production since April 2026 |
 | **Built with** | Python · OpenCV · EasyOCR · pyzbar · pySerial · openpyxl · the wand driver from the [Pacemaker Tester](../pacemaker-tester/) · packaged as one `.exe` with PyInstaller |
 | **Size** | ~500 lines of Python for the logger + ~380 for the GUI, plus the shared wand driver |
-| **In production** | ~180 boxes verified and 182 label photos stored in the first two weeks |
+| **In production** | Every box verified before shipping, with its label photo stored for traceability |
 
 ---
 
