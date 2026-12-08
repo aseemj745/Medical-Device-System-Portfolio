@@ -63,7 +63,7 @@ flowchart TD
 
 The header comes first, then the model number and the row of serial numbers read from the devices. Below that is one row per check, in the order the tests run, ending with the final result. [How the tester works →](../systems/pacemaker-tester/)
 
-### Pinnacle 8820 - Tester 1, 11 April 2026
+### Pinnacle 8820 - Tester 1
 
 ![QC1 form, Pinnacle 8820](../images/reports/qc1-8820-pacemaker-t1.png)
 
@@ -73,7 +73,7 @@ The header comes first, then the model number and the row of serial numbers read
 
 [Download the Excel file](pacemaker-tester-qc1/11-04-2026_8820_T1.xlsx)
 
-### Pinnacle-R 297 - Tester 2, 11 April 2026
+### Pinnacle-R 297 - Tester 2
 
 ![QC1 form, Pinnacle-R 297](../images/reports/qc1-297-pacemaker-t2.png)
 
@@ -83,7 +83,7 @@ The header comes first, then the model number and the row of serial numbers read
 
 [Download the Excel file](pacemaker-tester-qc1/11-04-2026_297_T2.xlsx)
 
-### Charak 747R (MVP) - Tester 2, 11 April 2026
+### Charak 747R (MVP) - Tester 2
 
 ![QC1 form, Charak 747R MVP](../images/reports/qc1-747r-mvp-pacemaker-t2.png)
 
@@ -98,7 +98,7 @@ The header comes first, then the model number and the row of serial numbers read
 
 A circuit form is built from **test sections**. Each section ends with its own current‑draw row, a RESULT row and a time stamp. The number of sections follows the model: 11 for the 8820, 12 for the 297 (adds rate response) and 13 for the 747R MVP (adds AV delay). Every section ends in one of three ways: pass, fail but carry on, or **stop now**. [How the tester works →](../systems/circuit-tester/)
 
-### Pinnacle-R 297 circuit - Tester 2, 9 April 2026
+### Pinnacle-R 297 circuit - Tester 2
 
 ![First three test sections of the 297 circuit form](../images/reports/qc2-297-circuit-t2-top.png)
 
@@ -117,7 +117,7 @@ A circuit form is built from **test sections**. Each section ends with its own c
 
 [Download the Excel file](circuit-tester-qc2/09-04-2026_297_T2.xlsx)
 
-### Pinnacle 8820 circuit - Tester 1, 11 April 2026
+### Pinnacle 8820 circuit - Tester 1
 
 - **4 circuits**, 11 test sections.
 - **SN-04** (column H): unipolar sensitivity was out of range, so Test 2 is **FAIL**; all other sections passed.
@@ -131,7 +131,7 @@ A circuit form is built from **test sections**. Each section ends with its own c
 
 [Download the Excel file](circuit-tester-qc2/11-04-2026_8820_T1.xlsx)
 
-### Charak 747R (MVP) circuit - Tester 2, 23 March 2026
+### Charak 747R (MVP) circuit - Tester 2
 
 - **7 circuits**, 13 test sections, each check on both the A and V channels.
 - **SN-04** (column H): atrial sensitivity was out of range, so Test 2 is **FAIL**.
