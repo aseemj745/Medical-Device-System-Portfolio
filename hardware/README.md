@@ -2,7 +2,7 @@
 
 [← Back to overview](../README.md)
 
-Fourteen boards I designed in Altium Designer (some started in OrCAD and migrated). The first group runs the test systems in this portfolio; the second group is pacemaker and implant electronics. Dates come from each board's silkscreen or project files.
+Fifteen boards I designed in Altium Designer (some started in OrCAD and migrated). The first group runs the test systems in this portfolio; the second group is pacemaker and implant electronics. Dates come from each board's silkscreen or project files.
 
 > No schematics, Gerbers or BOMs are published, only renders and photos.
 
@@ -11,6 +11,7 @@ Fourteen boards I designed in Altium Designer (some started in OrCAD and migrate
 [Tester board rev 2.1](#tester-board-rev-21-dual-chamber) ·
 [Burn‑in L‑board](#burn-in-l-board) ·
 [Burn‑in external board](#burn-in-external-board) ·
+[Burn‑in control board v1](#burn-in-control-board-v1-replaced) ·
 [Battery test board](#battery-test-board)
 
 **Pacemaker & implant electronics**
@@ -55,7 +56,12 @@ Fourteen boards I designed in Altium Designer (some started in OrCAD and migrate
 - **When:** December 2025 · **Status:** fabricated, four boards inside the burn‑in oven
 - 32 relay channels with transistor drivers and screw terminals, one DB37 connector
 - L‑shape sized to sit along two edges of an oven shelf, leaving the middle free for the pacemakers
+- Replaced the relay‑less version 1 boards: a relay per channel means pacemakers no longer share a reference ([why](../systems/burn-in-system/#how-it-evolved))
 - Part of the [Burn‑In System](../systems/burn-in-system/)
+
+<img src="../images/burn-in/burn-in-v2-development.jpg" width="97%" alt="First relay L-board on the development bench">
+
+*The first relay L‑board on the development bench, with pacemakers connected.*
 
 ## Burn-in external board
 
@@ -65,6 +71,15 @@ Fourteen boards I designed in Altium Designer (some started in OrCAD and migrate
 - Arduino Nano driving **8 × 16‑channel multiplexers** (two per port) for 128 relay channels through four DB37 ports
 - BNC connectors to the oscilloscope and function generator; only one channel is ever connected at a time
 - Part of the [Burn‑In System](../systems/burn-in-system/)
+
+## Burn-in control board v1 (replaced)
+
+<img src="../images/burn-in/burn-in-v1-control-board.jpg" width="48%" alt="Burn-in control board v1"> <img src="../images/burn-in/burn-in-v1-on-bench.jpg" width="48%" alt="Burn-in control board v1 on the bench">
+
+- **When:** October 2025 (silkscreen 27/10/2025) · **Status:** fabricated and tested, then replaced by the relay L‑board + external board
+- Arduino Nano and multiplexers selecting one of 24 channels from a plain 24‑terminal L‑board over a DB25 cable; BNC outputs to the oscilloscope and function generator
+- One design for every board: the Nano is fitted on the first board, and P_IN / P_OUT side connectors daisy‑chain up to 4 boards
+- **Lesson learned:** one common reference shared by all pacemakers on a board gave wrong rate and pulse‑width readings and made it impossible to mix single‑ and dual‑chamber devices. The fix was a relay per channel in version 2 ([full story](../systems/burn-in-system/#how-it-evolved))
 
 ## Battery test board
 

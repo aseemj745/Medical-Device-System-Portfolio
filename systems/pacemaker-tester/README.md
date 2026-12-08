@@ -12,7 +12,7 @@
 | **Status** | In daily production use, 2 stations |
 | **Devices** | Single chamber: Pinnacle 8820, Pinnacle‑R 297 (rate responsive) · Dual chamber: Charak 747R, standard and MVP modes |
 | **Stages** | 4 per device: after electronics assembly, after welding + leak test, after epoxy (before burn‑in), after burn‑in |
-| **Built with** | Python · PyVISA · pySerial · PyUSB · openpyxl · Arduino Mega firmware · custom tester PCB |
+| **Built with** | Python · PyVISA · pySerial · PyUSB · openpyxl · Arduino Mega firmware · custom tester PCB · compiled to one `.exe` with Nuitka |
 | **Size** | ~7,500 lines of Python + ~240 lines of firmware |
 
 ---
@@ -47,7 +47,7 @@ The amplitude test acts as a **gate**: if a device cannot produce correct pulses
 
 ```mermaid
 flowchart LR
-  PC["Bench PC<br/>Python test scripts"]
+  PC["Bench PC<br/>Pacemaker Tester .exe"]
   subgraph ST["One test station (two per bench: T1, T2)"]
     WAND["Programming wand<br/>serial link + CRC‑16"]
     OSC["Oscilloscope<br/>USB · SCPI commands"]
@@ -99,11 +99,11 @@ No code is published; this is how the project is organised.
 
 | Layer | Module | Job |
 |---|---|---|
-| Launcher | `START-PM-TESTER.bat` + `start_pm.ps1` | One double‑click opens a console that lists every stage and test command |
-| | GUI launcher v1.0 | Test buttons per model, launches Tester 1 / Tester 2, live output side by side |
-| Test sequences | `TESTER_PM_PINNR.py` | Single chamber (8820 / 297): stage handling, test order, PASS/FAIL |
+| Launcher | `main.py` → **`Pacemaker Tester.exe`** | GUI launcher v1.0: test buttons per model, launches Tester 1 / Tester 2, live output side by side. Each launch starts the same `.exe` again in tester mode for that station, which decodes the test sequence and runs it |
+| | `START-PM-TESTER.bat` + `start_pm.ps1` | Console that lists every stage and test command, for running straight from source on the development PC |
+| Test sequences | `TESTER_PM_PINNR.py` → `.enc` | Single chamber (8820 / 297): stage handling, test order, PASS/FAIL |
 | | `Tester_PM_CHARAK.py` | Dual chamber, standard modes |
-| | `Tester_PM_CHARAK_MVP.py` | Dual chamber with MVP modes |
+| | `Tester_PM_CHARAK_MVP.py` → `.enc` | Dual chamber with MVP modes |
 | Device link | `serial_SMARTE_DR_wrapper.py` | Talks to the pacemaker through the wand: read every setting, program new values, read lead impedance, recover from telemetry errors |
 | | `serial_crc_wrapper.py` | CRC‑16 checksum for every message |
 | Instruments | `pyvisa_OSC_DR_PINNR_wrapper.py` | Oscilloscope: amplitude, rate, pulse width, pulse counting, raw waveform capture for edge and slew analysis, A‑to‑V delay |
@@ -113,6 +113,7 @@ No code is published; this is how the project is organised.
 | Shared data | `Buffer_IO.py` | The device's current settings plus the tables that translate each setting to and from the pacemaker's internal codes |
 | Reporting | `XLS_wrapper_*_PM.py` | Builds the QC form in Excel (one column per device), colours values, writes PASS/FAIL, makes a backup |
 | Configuration | `config_t1.txt` / `config_t2.txt` | Which ports and instruments belong to station 1 or 2, so the same code runs both |
+| Build & release | `Encrypt.py` + `build.bat` | Encodes the two test sequences into `.enc` files and compiles `main.py`, with every driver and report module, into one `Pacemaker Tester.exe` (Nuitka). Then it collects the release folder ([how releases work](../../README.md#how-the-software-reaches-the-shop-floor)) |
 
 ### Tester board command interface
 
@@ -136,21 +137,36 @@ The PC drives the tester board with short, human‑readable text commands, so ev
 - **Measurements that retry, not guess.** Every scope reading has fallbacks: alternative sample points, re‑triggering, re‑initialising the scope.
 - **Programming is verified.** Each new setting is read back from the device and re‑sent if it did not take.
 - **Safe Excel handling.** If the day's file is open on screen, the script stops with a clear message instead of losing data; every save is mirrored to a backup folder.
+- **Source stays on the development PC.** The bench runs a compiled `.exe` and encoded test sequences, so nothing on the floor can be opened and edited. Each station runs as its own process, so stopping one never touches the other.
 
 ---
 
 ## Deployment
 
 **Operator steps**
-1. Double‑click the launcher (or open the GUI).
+1. Open **Pacemaker Tester.exe**.
 2. Place the pacemaker in the jig of Tester‑1 or Tester‑2 and lower the wand.
-3. Start the run for the right stage, e.g. `TESTER_PM_PINNR.py t1 3 all`, or press *Launch T1*.
+3. Choose the model, stage and tests, then press *Launch T1* or *Launch T2*. On the development PC the same run can be started from source, e.g. `TESTER_PM_PINNR.py t1 3 all`.
 4. Watch live results; at the end the console prints PASS or the list of failed tests, and the jig moves to the loading position.
 
 **Output:** one Excel file per day, per model, per station (e.g. `09-04-2026_8820_T1.xlsx`) in the station's log folder, plus a backup copy. Each device is one column; failed values are shown in red.
 
 ![Pacemaker tester GUI](../../images/gui/pacemaker-tester-gui.png)
 *GUI launcher v1.0: choose tests per model, launch either station, see both outputs side by side.*
+
+### Release to the production PC
+
+The production PC never holds the source. Its folder contains only:
+
+| File | What it is |
+|---|---|
+| `Pacemaker Tester.exe` | The GUI and all drivers, compiled |
+| `TESTER_PM_PINNR.enc` | Single‑chamber test sequence, encoded |
+| `Tester_PM_Charak_MVP.enc` | Dual‑chamber test sequence, encoded |
+| `config_t1.txt`, `config_t2.txt` | Each station's ports and instruments |
+| `Test Logs TESTER 1/`, `Test Logs TESTER 2/` | The daily Excel files, kept between releases |
+
+**Updating it:** change and test the code on the development PC → run `build.bat` → copy the new `.exe` and `.enc` files over the old ones. Logs and station config are untouched. See [how releases work](../../README.md#how-the-software-reaches-the-shop-floor).
 
 ### Sample report
 
@@ -163,12 +179,16 @@ The PC drives the tester board with short, human‑readable text commands, so ev
 
 ## How it evolved
 
+![Pacemaker Tester during development](../../images/benches/pacemaker-tester-development.jpg)
+*The development bench: motorised magnet jig (left), function generator, bench supply, programming wand, the tester board with its relays, oscilloscope and multimeter. Screen and papers blurred.*
+
 | Version | What changed |
 |---|---|
 | Tester board rev 1.0 (Jul 2025) | Single chamber only; Arduino shield with 7 relays ([board](../../hardware/#tester-board-rev-10-single-chamber)) |
 | Separate "Tester 1 / Tester 2 / Circuit" scripts (mid‑2025 – Feb 2026) | One folder per station and per product |
 | Tester board rev 2.1 (Jan 2026) | Single + dual chamber, separate atrial and ventricular load banks, signal routing for AV‑delay tests ([board](../../hardware/#tester-board-rev-21-dual-chamber)) |
 | Final combined tester (Apr 2026) | One code base for all models and both stations; config files per station; MVP support |
+| GUI launcher and compiled release (May 2026) | GUI v1.0 and all drivers compiled into one `.exe`; test sequences shipped encoded; source kept on the development PC |
 | 3.1 V battery variant | Same tester; battery limits chosen automatically from the serial‑number range |
 | Experiment: binary‑search sensitivity | A faster way to find the sensing threshold by halving the search range; kept as an experiment |
 

@@ -32,7 +32,7 @@ New to pacemakers? Start with **[How a pacemaker is built, and where my tools ch
 | [**Final Pacer Logger**](systems/final-pacer-logger/) | A camera reads the box label, the wand reads the device inside; both must match before shipping | In production |
 | [**Battery Tester**](systems/battery-tester/) | 16‑channel drain test for incoming pacemaker batteries, lot by lot | In use |
 | [**Device Log Converter**](systems/log-converter/) | Unpacks nested ZIP archives of device logs and merges them into one Excel master | In use |
-| [**Hardware designs**](hardware/) | 14 PCBs: tester boards, burn‑in boards, programming wand, BLE pacer, DBS test board, ASIC jig and more | Fabricated / designed |
+| [**Hardware designs**](hardware/) | 15 PCBs: tester boards, burn‑in boards, programming wand, BLE pacer, DBS test board, ASIC jig and more | Fabricated / designed |
 | [**Sample reports**](sample-reports/) | Real Excel files written by the testers and the shipping logger, for every model, with failures in red | 11 files to download |
 
 ### By the numbers
@@ -63,6 +63,40 @@ flowchart LR
 
 ---
 
+## How the software reaches the shop floor
+
+The four production systems (Pacemaker Tester, Circuit Tester, Burn‑In System, Final Pacer Logger) are all released the same way. **The source code stays on the development PC.** The production PCs only get a compiled program.
+
+```mermaid
+flowchart LR
+  subgraph DEV["Development PC"]
+    SRC["Python source<br/>GUI · test sequences · drivers"]
+    ENC["Encrypt.py<br/>test sequence → .enc file"]
+    BLD["build.bat<br/>GUI + drivers → one .exe"]
+    SRC --> ENC
+    SRC --> BLD
+  end
+  subgraph PROD["Production PC"]
+    EXE["Tester .exe"]
+    SEQ["Encoded test sequence (.enc)"]
+    CFG["Station config files"]
+    LOGS[("Excel logs")]
+    EXE -->|"decoded in memory<br/>when a run starts"| SEQ
+    EXE --> LOGS
+  end
+  ENC -->|"copy release folder"| SEQ
+  BLD -->|"copy release folder"| EXE
+```
+
+- **Prove it on the bench, then release.** Changes are made and tried on the development PC, running straight from source. One `build.bat` then does three things. It encodes the test sequences into `.enc` files. It compiles the GUI and every instrument, device and report module into a single `.exe`: Nuitka for the three testers, PyInstaller for the camera‑based logger. Then it collects the release folder.
+- **The production PC gets only the release:** the `.exe`, the encoded test sequences and each station's config file. There are no `.py` files that anyone on the floor could open or edit. To update a station, I copy the new release over the old one. The Excel logs and station settings stay in place.
+- **One process per station.** When the operator presses *Launch*, the GUI starts a second copy of its own `.exe` in tester mode for that station. That copy decodes the test sequence in memory, runs it, and streams its output back into the GUI. *Stop* ends only that station's run.
+- **What the encoding is for.** A per‑project XOR key keeps validated test logic from being read or changed by accident on the shop floor. It is a tamper deterrent, not strong cryptography.
+
+Details for each system: [Pacemaker Tester](systems/pacemaker-tester/#release-to-the-production-pc) · [Circuit Tester](systems/circuit-tester/#release-to-the-production-pc) · [Burn‑In System](systems/burn-in-system/#release-to-the-production-pc) · [Final Pacer Logger](systems/final-pacer-logger/#release-to-the-production-pc)
+
+---
+
 ## Gallery
 
 <table>
@@ -77,6 +111,10 @@ flowchart LR
 <tr>
 <td><a href="systems/final-pacer-logger/"><img src="images/pacer-logger/label-camera-view.jpg" alt="Label as seen by the logger camera"></a><br><b>Final Pacer Logger</b>: what the camera sees (identifiers hidden)</td>
 <td><a href="hardware/#ble-pacemaker-6-layer"><img src="images/boards/ble-pacer-6-layer-pcb.jpg" alt="6-layer BLE pacer PCB"></a><br><b>6‑layer BLE pacemaker PCB</b>: fabricated</td>
+</tr>
+<tr>
+<td><a href="systems/pacemaker-tester/#how-it-evolved"><img src="images/benches/pacemaker-tester-development.jpg" alt="Pacemaker Tester development bench"></a><br><b>Tester development bench</b>: jig, instruments, wand and tester board</td>
+<td><a href="systems/burn-in-system/#how-it-evolved"><img src="images/burn-in/burn-in-v1-control-board.jpg" alt="First burn-in control board"></a><br><b>Burn‑in version 1</b>: the first control board, later replaced by relays</td>
 </tr>
 <tr>
 <td><a href="sample-reports/#pacemaker-tester-qc1-one-form-per-model"><img src="images/reports/qc1-8820-pacemaker-t1.png" alt="QC1 Excel form written by the Pacemaker Tester"></a><br><b>Pacemaker Tester report</b>: one column per device, failures in red</td>
@@ -97,11 +135,12 @@ flowchart LR
 | Jul 2025 | **Tester board rev 1.0** (single chamber); first automated test scripts |
 | Aug 2025 – Jan 2026 | DBS (deep brain stimulation) IPG test board, imported from OrCAD into Altium |
 | Sep 2025 – Jan 2026 | PIC18 firmware for the temporary pacemaker |
-| Dec 2025 | **Burn‑in L‑board + external multiplexer board** |
+| Oct 2025 | Burn‑in version 1: plain 24‑terminal L‑boards and a daisy‑chained control board, fabricated and tested |
+| Dec 2025 | **Burn‑in version 2**: relay L‑boards + external multiplexer board, fixing the shared‑reference errors of version 1 |
 | Jan 2026 | **Tester board rev 2.1**: single + dual chamber on one board |
 | Mar 2026 | Circuit Tester (QC2) in daily production use |
 | Apr 2026 | Final combined Pacemaker Tester (QC1); Final Pacer Logger; battery test board |
-| May – Jun 2026 | GUI launchers v1.0 for the Pacemaker, Circuit and Burn‑in testers |
+| May – Jun 2026 | GUI launchers v1.0 for the Pacemaker, Circuit and Burn‑in testers. All four production systems now ship as compiled `.exe` releases, and the source stays on the development PC |
 
 ---
 
@@ -116,6 +155,7 @@ flowchart LR
 | PCB design | Altium Designer: 2‑ to 6‑layer boards, rigid‑flex, OrCAD → Altium migration, library management, DRC, Gerber and BOM output |
 | Instruments | Digital oscilloscopes · arbitrary function generators · programmable power supply · power profiler |
 | Production & quality | Multi‑stage QC forms, device traceability, operator‑proof launchers (PowerShell, GUI), automatic backups |
+| Packaging & release | Nuitka (Python compiled to C, one `.exe`) · PyInstaller · batch build scripts · encoded test sequences loaded at run time · source on the development PC, compiled builds on the floor |
 
 ---
 

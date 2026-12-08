@@ -11,7 +11,7 @@
 |---|---|
 | **Status** | In daily production use, 2 stations |
 | **Devices** | Single‑chamber circuits (8820, 297) and dual‑chamber circuits (747R MVP) |
-| **Built with** | Python · PyVISA · pySerial · PyUSB · Nordic PPK2 API · threading · openpyxl · shared Arduino firmware |
+| **Built with** | Python · PyVISA · pySerial · PyUSB · Nordic PPK2 API · threading · openpyxl · shared Arduino firmware · compiled to one `.exe` with Nuitka |
 | **Size** | ~8,300 lines of Python (shares the firmware and device link with the [Pacemaker Tester](../pacemaker-tester/)) |
 | **In production** | 584 full test runs, 9 March – 13 April 2026 |
 
@@ -45,7 +45,7 @@ A fault found after the circuit is welded inside its case wastes the battery, th
 
 ```mermaid
 flowchart LR
-  PC["Bench PC<br/>Python test scripts"]
+  PC["Bench PC<br/>Circuit Tester .exe"]
   subgraph ST["One test station (two per bench)"]
     PPK["Power profiler<br/>battery simulator + current meter"]
     WAND["Programming wand"]
@@ -94,15 +94,17 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 
 | Layer | Module | Job |
 |---|---|---|
-| Launcher | `START-PM-TESTER.bat` + `start_pm.ps1` · GUI launcher v1.0 | Lists every test key and the sensitivity sub‑options; GUI launches either station |
-| Test sequences | `TESTER_CKT_PINNR.py` | Single‑chamber circuits: 12 tests in a table |
-| | `TESTER_CKT_DR_MVP.py` | Dual‑chamber circuits: 13 tests in a table, A and V channels |
+| Launcher | `main.py` → **`Circuit Tester.exe`** | GUI launcher v1.0: test buttons per model, sensitivity selection, launches either station with live output. Each launch starts the same `.exe` again in tester mode, which decodes the test sequence and runs it |
+| | `START-PM-TESTER.bat` + `start_pm.ps1` | Console that lists every test key and the sensitivity sub‑options, for running from source on the development PC |
+| Test sequences | `TESTER_CKT_PINNR.py` → `.enc` | Single‑chamber circuits: 12 tests in a table |
+| | `TESTER_CKT_DR_MVP.py` → `.enc` | Dual‑chamber circuits: 13 tests in a table, A and V channels |
 | Power & current | `Current_measurement_PPK2.py` | Power profiler as a programmable battery and µA meter; a lock file stops two stations from grabbing it at the same time during start‑up |
 | Device link | `serial_SMARTE_DR_wrapper.py`, `serial_crc_wrapper.py` | Same wand protocol as QC1, with extra telemetry‑error recovery |
 | Instruments | `pyvisa_OSC_DR_PINNR_wrapper.py`, `pyvisa_FG_wrapper.py`, `pyvisa_ARDUINO_wrapper.py`, `pyvisa_PSU_wrapper.py` | Scope, function generator, tester board, optional bench supply |
 | Shared data | `Buffer_IO.py` | Device settings, code tables, current limits, Excel row map |
 | Reporting | `XLS_WRAPPER_PINNR_CKT.py`, `XLS_WRAPPER_DR_MVP_CKT.py` | The circuit QC form: a section per test with its own PASS/FAIL and time stamp |
 | Configuration | `config_t1.txt` / `config_t2.txt` | Ports, scope address, function generator serial and power profiler port per station |
+| Build & release | `Encrypt.py` + `build.bat` | Encodes both test sequences into `.enc` files and compiles `main.py`, with the power‑profiler, instrument, device and report modules, into one `Circuit Tester.exe` (Nuitka). Then it collects the release folder ([how releases work](../../README.md#how-the-software-reaches-the-shop-floor)) |
 
 ### Engineering choices worth noting
 
@@ -110,19 +112,47 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 - **Parallel measurement.** In the high‑energy test, a background thread records current for 60 seconds while the main thread measures rate, amplitude and pulse width.
 - **Current limits that follow the device.** In rate response, the allowed current is chosen from the rate the circuit actually reached.
 - **Clean power switching.** Sensitivity and noise tests switch the circuit to its own battery input and turn the simulator off, so supply noise cannot fake a heartbeat.
+- **Source stays on the development PC.** The bench runs a compiled `.exe` and encoded test sequences. Each station runs as its own process, so stopping one never touches the other.
 
 ---
 
 ## Deployment
 
 1. Place the circuit on the pogo‑pin jig and close the clamp.
-2. Run, e.g. `TESTER_CKT_DR_MVP.py t1 all`, or press *Launch T1* in the GUI.
+2. In **Circuit Tester.exe**, choose the model and tests and press *Launch T1* or *Launch T2*. On the development PC the same run can be started from source, e.g. `TESTER_CKT_DR_MVP.py t1 all`.
 3. Each test prints its values, current draw and PASS/FAIL; the end shows "ALL TESTS PASSED" or the failed test names.
 
 **Output:** one Excel file per day, per model, per station (e.g. `01-04-2026_297_T1.xlsx`), one column per circuit, with a PASS/FAIL row and a time stamp for every test section.
 
 ![Circuit tester GUI](../../images/gui/circuit-tester-gui.png)
 *GUI launcher v1.0: tests per model (the sensitivity button opens value selection), two live output panes.*
+
+**Choosing sensitivity levels.** Clicking *Sensitivity* opens a panel. The operator ticks which sensing levels to run and in which lead configuration (bipolar, unipolar), or presses *Full Sensitivity* to run them all. A re‑test can then cover only the levels that failed. Click a picture to see the full window.
+
+<table>
+<tr>
+<td width="50%"><a href="../../images/gui/circuit-tester-single-chamber-sensitivity-panel.png"><img src="../../images/gui/circuit-tester-sensitivity-single-crop.png" alt="Sensitivity panel, single chamber"></a></td>
+<td width="50%"><a href="../../images/gui/circuit-tester-dual-chamber-sensitivity-panel.png"><img src="../../images/gui/circuit-tester-sensitivity-dual-crop.png" alt="Sensitivity panel, dual chamber"></a></td>
+</tr>
+<tr>
+<td>Single chamber (Pinnacle 8820 / Pinnacle‑R 297): three sensing levels, each bipolar and unipolar</td>
+<td>Dual chamber (Charak 747R MVP): three atrial and three ventricular levels, each bipolar and unipolar</td>
+</tr>
+</table>
+
+### Release to the production PC
+
+The production PC never holds the source. Its folder contains only:
+
+| File | What it is |
+|---|---|
+| `Circuit Tester.exe` | The GUI and all drivers, compiled |
+| `TESTER_CKT_PINNR.enc` | Single‑chamber circuit test sequence, encoded |
+| `TESTER_CKT_DR_MVP.enc` | Dual‑chamber circuit test sequence, encoded |
+| `config_t1.txt`, `config_t2.txt` | Each station's ports, instruments and power profiler |
+| `QC2 Test Logs TESTER 1/`, `QC2 Test Logs TESTER 2/` | The daily Excel files, kept between releases |
+
+**Updating it:** change and test the code on the development PC → run `build.bat` → copy the new `.exe` and `.enc` files over the old ones. See [how releases work](../../README.md#how-the-software-reaches-the-shop-floor).
 
 ### Sample report
 

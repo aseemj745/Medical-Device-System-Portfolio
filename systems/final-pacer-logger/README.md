@@ -10,7 +10,7 @@
 | | |
 |---|---|
 | **Status** | In production since April 2026 |
-| **Built with** | Python · OpenCV · EasyOCR · pyzbar · pySerial · openpyxl · the wand driver from the [Pacemaker Tester](../pacemaker-tester/) |
+| **Built with** | Python · OpenCV · EasyOCR · pyzbar · pySerial · openpyxl · the wand driver from the [Pacemaker Tester](../pacemaker-tester/) · packaged as one `.exe` with PyInstaller |
 | **Size** | ~500 lines of Python for the logger + ~380 for the GUI, plus the shared wand driver |
 | **In production** | ~180 boxes verified and 182 label photos stored in the first two weeks |
 
@@ -60,11 +60,11 @@ flowchart TD
 
 | Part | Job |
 |---|---|
-| `main.py` | GUI v1.0 "Pre‑Shipping Verification" (Tkinter): lot number entry, Start / Stop, Capture and Retest buttons, live camera pane, colour‑coded output log. It runs the logger as a separate process and shows its camera frames and messages |
-| `FINAL_PACER_LOGGING.py` | Camera loop and keys (SPACE capture, R retest, ESC exit), OCR, barcode, field extraction, pass rules, Excel logging |
+| `main.py` → **`PreShippingVerification.exe`** | GUI v1.0 "Pre‑Shipping Verification" (Tkinter): lot number entry, Start / Stop, Capture and Retest buttons, live camera pane, colour‑coded output log. On Start it runs the same `.exe` again in logger mode as a separate process, then shows that process's camera frames and messages |
+| `FINAL_PACER_LOGGING.py` → `.enc` | Camera loop and keys (SPACE capture, R retest, ESC exit), OCR, barcode, field extraction, pass rules, Excel logging |
 | `serial_SMARTE_DR_wrapper.py`, `serial_crc_wrapper.py`, `Buffer_IO.py` | Shared wand driver: reads and decodes every device setting |
-| `build.bat` + `PreShippingVerification.spec` | Packages the GUI as one Windows `.exe` with PyInstaller; the test logic ships next to it as an encrypted file |
-| `START-PM-TESTER.bat` + `start_pm.ps1` | Console launcher with instructions: `start <lot number>` |
+| `Encrypt.py` + `build.bat` + `PreShippingVerification.spec` | Encodes the logger into a `.enc` file and packages the GUI, wand driver and EasyOCR package as one windowed `.exe` with PyInstaller |
+| `START-PM-TESTER.bat` + `start_pm.ps1` | Console launcher with instructions (`start <lot number>`), for running from source on the development PC |
 
 ---
 
@@ -76,3 +76,7 @@ flowchart TD
 **Output:** one master `PACER_LOG.xlsx` (27 columns: date, time, photo name, label fields, every device setting, result) and a `PACER CAPTURE LOG` folder with every label photo, so any shipped box can be traced back to its picture.
 
 **[See a 23‑box sample of the log, with the matching label photos →](../../sample-reports/#final-pacer-logger-one-row-for-every-box)**
+
+### Release to the production PC
+
+The shipping‑area PC never holds the source. It gets `PreShippingVerification.exe` and the encoded `FINAL_PACER_LOGGING.enc`, next to the `FINAL PACER LOGS` folder (the master log and every label photo). That folder is kept between releases. To update it: change and test on the development PC → `build.bat` → copy the new `.exe` and `.enc` over. This one is built with PyInstaller rather than Nuitka. See [how releases work](../../README.md#how-the-software-reaches-the-shop-floor).

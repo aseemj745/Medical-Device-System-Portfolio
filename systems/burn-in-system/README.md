@@ -19,7 +19,7 @@
 |---|---|
 | **Status** | In production |
 | **Capacity** | 4 ports × 32 channels = 128 channels (a dual‑chamber pacemaker uses two: atrium and ventricle) |
-| **Built with** | Python · PyVISA · PyUSB · pySerial · openpyxl · Arduino Nano firmware · 2 custom PCBs |
+| **Built with** | Python · PyVISA · PyUSB · pySerial · openpyxl · Arduino Nano firmware · 2 custom PCBs · compiled to one `.exe` with Nuitka |
 | **Size** | ~1,300 lines of Python + ~180 lines of firmware |
 | **In production** | 688 pacemakers logged, about 2,800 automated daily checks |
 
@@ -33,7 +33,7 @@ Burn‑in runs new pacemakers for days at body temperature so early failures app
 
 ```mermaid
 flowchart LR
-  PC["PC<br/>burn‑in script / GUI"] -->|"USB serial"| EXT
+  PC["PC<br/>Burn In Tester .exe"] -->|"USB serial"| EXT
   PC -->|"USB"| OSC["Oscilloscope"]
   PC -->|"USB"| FG["Function generator"]
   subgraph OUT["Outside the oven"]
@@ -122,16 +122,52 @@ Tolerances are printed on the real logs for the operator and hidden in these cop
 
 ---
 
+## How it evolved
+
+### Version 1 (October 2025): plain L-boards and a daisy-chained control board
+
+<table>
+<tr>
+<td width="50%"><img src="../../images/burn-in/burn-in-v1-control-board.jpg" alt="First burn-in control board"></td>
+<td width="50%"><img src="../../images/burn-in/burn-in-v1-on-bench.jpg" alt="First burn-in control board on the test bench"></td>
+</tr>
+<tr>
+<td>The first control board. Two copies of one design on the panel: the Arduino Nano is fitted only on the first board, and the P_IN / P_OUT side connectors chain it to the next</td>
+<td>Version 1 being tested on the bench with the oscilloscope, programming wand and bench supply</td>
+</tr>
+</table>
+
+- **L‑board:** a plain board with **24 screw terminals and no relays**. A DB25 cable carried the 24 pacemaker signals plus **one common reference (ring) shared by every pacemaker** on that board.
+- **Control board:** an Arduino Nano and multiplexers picked one of the 24 channels and sent it to the oscilloscope and function generator over BNC.
+- **Daisy chain:** the same PCB was made for every board. The Arduino sat on the first one, and two side cables chained up to **4 boards**, which the Arduino scanned one after another.
+- **What went wrong:** because every pacemaker on a board shared the same reference, the readings were disturbed. The tester showed **absurd rate numbers and wrong pulse widths**, and **single‑ and dual‑chamber pacemakers could not be put on the same board**.
+
+### Version 2 (December 2025): a relay for every pacemaker
+
+![The relay burn-in board under development](../../images/burn-in/burn-in-v2-development.jpg)
+*Version 2 under development: the new relay L‑board with pacemakers connected, the programming wand, and the laptop running the test script (screen blurred).*
+
+- **A relay per channel:** every channel on the new L‑board has its own relay, so only the pacemaker being measured is connected to the instruments and all the others are disconnected. This removed the shared‑reference problem. The rate and pulse‑width readings became correct, and single‑ and dual‑chamber pacemakers can now share a board.
+- **One external board instead of a chain:** a single board outside the oven (Arduino Nano, 8 × 16‑channel multiplexers, 4 DB37 ports) drives all four L‑boards. That gives **4 × 32 = 128 channels**, up from 4 × 24 = 96.
+
+---
+
 ## Code structure
 
 | Module | Job |
 |---|---|
-| `TESTER_PM_BURN_IN.py` | Reads the master sheet, picks devices, runs the checks, decides PASS/FAIL |
+| `main.py` → **`Burn In Tester.exe`** | GUI launcher v1.0. Each run starts the same `.exe` again in tester mode, which decodes the burn‑in sequence and runs it, streaming output into that tester's pane |
+| `TESTER_PM_BURN_IN.py` → `.enc` | Reads the master sheet, picks devices, runs the checks, decides PASS/FAIL |
 | `XLSX_wrapper_BURN_IN.py` | Creates the master sheet and per‑device logs, manages day columns, builds the Day 1–10 summary |
 | `pyvisa_ARDUINO_wrapper.py` | Sends relay commands to the external board |
 | `OSC_wrapper.py`, `FG_wrapper.py` | Oscilloscope and function generator, tuned for burn‑in signal levels |
 | `BURN_IN_TESTER_WITH_PORT_SEPARATION.ino` | Nano firmware: maps 128 channels onto 8 multiplexers with shared select lines and one enable per multiplexer |
-| `START-PM-BURN-IN-TESTER.bat` + `start_pm.ps1` · GUI v1.0 | Launchers with the operator instructions |
+| `START-PM-BURN-IN-TESTER.bat` + `start_pm.ps1` | Console launcher with the operator instructions, for running from source on the development PC |
+| `Encrypt.py` + `build.bat` | Encodes the burn‑in sequence into a `.enc` file and compiles the GUI and drivers into one `Burn In Tester.exe` (Nuitka) |
 
 ![Burn-in tester GUI](../../images/gui/burn-in-tester-gui.png)
 *GUI launcher v1.0: two burn‑in testers (ports J1 + J3 and J2 + J4); run everything or pick channels for a re‑run; live output per tester.*
+
+### Release to the production PC
+
+The oven PC never holds the source. It gets `Burn In Tester.exe` and the encoded `TESTER_PM_BURN_IN.enc`, which sit next to the `BURN IN TEST LOGS` folder (master sheet and per‑device logs). That folder is kept between releases. To update it: change and test on the development PC → `build.bat` → copy the new `.exe` and `.enc` over. See [how releases work](../../README.md#how-the-software-reaches-the-shop-floor).
