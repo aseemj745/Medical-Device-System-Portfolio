@@ -11,7 +11,7 @@ Fifteen boards I designed in Altium Designer (some started in OrCAD and migrated
 [Tester board rev 2.1](#tester-board-rev-21-dual-chamber) ·
 [Burn‑in L‑board](#burn-in-l-board) ·
 [Burn‑in external board](#burn-in-external-board) ·
-[Burn‑in control board v1](#burn-in-control-board-v1-replaced) ·
+[Burn‑in control board v1 / v1.1](#burn-in-control-board-v1-replaced) ·
 [Battery test board](#battery-test-board)
 
 **Pacemaker & implant electronics**
@@ -80,6 +80,16 @@ Fifteen boards I designed in Altium Designer (some started in OrCAD and migrated
 - Arduino Nano and multiplexers selecting one of 24 channels from a plain 24‑terminal L‑board over a DB25 cable; BNC outputs to the oscilloscope and function generator
 - One design for every board: the Nano is fitted on the first board, and P_IN / P_OUT side connectors daisy‑chain up to 4 boards
 - **Lesson learned:** one common reference shared by all pacemakers on a board gave wrong rate and pulse‑width readings and made it impossible to mix single‑ and dual‑chamber devices. The fix was a relay per channel in version 2 ([full story](../systems/burn-in-system/#how-it-evolved))
+
+<img src="../images/burn-in/burn-in-v1-control-board-top.jpg" width="48%" alt="Burn-in control board v1, top render"> <img src="../images/burn-in/burn-in-v1-control-board-bottom.jpg" width="48%" alt="Burn-in control board v1, bottom render">
+
+*Version 1 in Altium, top and bottom: DB25 input, 24 channels, the Arduino Nano socket, BNC outputs and the P_IN / P_OUT chain connectors.*
+
+<img src="../images/burn-in/burn-in-v1.1-control-board-top.jpg" width="48%" alt="Burn-in control board v1.1, top render">
+
+- **Version 1.1** (November 2025, silkscreen 21/11/2025) · **Status:** designed, not fabricated
+- Same board with an **indicator LED on every channel** (D1–D24, each with its own resistor)
+- Version 2 followed a month later and replaced this board
 
 ## Battery test board
 

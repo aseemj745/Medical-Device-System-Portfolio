@@ -10,7 +10,7 @@
 | | |
 |---|---|
 | **Status** | In daily production use, 2 stations |
-| **Devices** | Single chamber: Pinnacle 8820, Pinnacle‑R 297 (rate responsive) · Dual chamber: Charak 747R, standard and MVP modes |
+| **Devices** | Single chamber pacemaker and single chamber rate‑responsive pacemaker · Dual chamber pacemaker, standard and MVP modes |
 | **Stages** | 4 per device: after electronics assembly, after welding + leak test, after epoxy (before burn‑in), after burn‑in |
 | **Built with** | Python · PyVISA · pySerial · PyUSB · openpyxl · Arduino Mega firmware · custom tester PCB · compiled to one `.exe` with Nuitka |
 | **Size** | ~7,500 lines of Python + ~240 lines of firmware |
@@ -101,12 +101,12 @@ No code is published; this is how the project is organised.
 |---|---|---|
 | Launcher | `main.py` → **`Pacemaker Tester.exe`** | GUI launcher v1.0: test buttons per model, launches Tester 1 / Tester 2, live output side by side. Each launch starts the same `.exe` again in tester mode for that station, which decodes the test sequence and runs it |
 | | `START-PM-TESTER.bat` + `start_pm.ps1` | Console that lists every stage and test command, for running straight from source on the development PC |
-| Test sequences | `TESTER_PM_PINNR.py` → `.enc` | Single chamber (8820 / 297): stage handling, test order, PASS/FAIL |
-| | `Tester_PM_CHARAK.py` | Dual chamber, standard modes |
-| | `Tester_PM_CHARAK_MVP.py` → `.enc` | Dual chamber with MVP modes |
+| Test sequences | `TESTER_PM_SC.py` → `.enc` | Single chamber and single chamber rate‑responsive: stage handling, test order, PASS/FAIL |
+| | `Tester_PM_DC.py` | Dual chamber, standard modes |
+| | `Tester_PM_DC_MVP.py` → `.enc` | Dual chamber with MVP modes |
 | Device link | `serial_SMARTE_DR_wrapper.py` | Talks to the pacemaker through the wand: read every setting, program new values, read lead impedance, recover from telemetry errors |
 | | `serial_crc_wrapper.py` | CRC‑16 checksum for every message |
-| Instruments | `pyvisa_OSC_DR_PINNR_wrapper.py` | Oscilloscope: amplitude, rate, pulse width, pulse counting, raw waveform capture for edge and slew analysis, A‑to‑V delay |
+| Instruments | `pyvisa_OSC_wrapper.py` | Oscilloscope: amplitude, rate, pulse width, pulse counting, raw waveform capture for edge and slew analysis, A‑to‑V delay |
 | | `pyvisa_FG_wrapper.py` | Function generator over raw USB: finds the right unit by serial number, plays heartbeat bursts at a set size and rate |
 | | `pyvisa_ARDUINO_wrapper.py` | Tester board: test loads, polarity, battery or supply power, signal routing, magnet jig moves |
 | Firmware | `COMBINEDTESTERFIRMWARE.ino` | Arduino Mega: named relay commands, stepper moves with home and end limit switches. Shared with the Circuit Tester |
@@ -146,7 +146,7 @@ The PC drives the tester board with short, human‑readable text commands, so ev
 **Operator steps**
 1. Open **Pacemaker Tester.exe**.
 2. Place the pacemaker in the jig of Tester‑1 or Tester‑2 and lower the wand.
-3. Choose the model, stage and tests, then press *Launch T1* or *Launch T2*. On the development PC the same run can be started from source, e.g. `TESTER_PM_PINNR.py t1 3 all`.
+3. Choose the model, stage and tests, then press *Launch T1* or *Launch T2*. On the development PC the same run can be started from source, e.g. `TESTER_PM_SC.py t1 3 all`.
 4. Watch live results; at the end the console prints PASS or the list of failed tests, and the jig moves to the loading position.
 
 **Output:** one Excel file per day, per model, per station (`DD-MM-YYYY_MODEL_T1.xlsx` or `_T2`) in the station's log folder, plus a backup copy. Each device is one column; failed values are shown in red.
@@ -161,8 +161,8 @@ The production PC never holds the source. Its folder contains only:
 | File | What it is |
 |---|---|
 | `Pacemaker Tester.exe` | The GUI and all drivers, compiled |
-| `TESTER_PM_PINNR.enc` | Single‑chamber test sequence, encoded |
-| `Tester_PM_Charak_MVP.enc` | Dual‑chamber test sequence, encoded |
+| `TESTER_PM_SC.enc` | Single‑chamber test sequence, encoded |
+| `Tester_PM_DC_MVP.enc` | Dual‑chamber test sequence, encoded |
 | `config_t1.txt`, `config_t2.txt` | Each station's ports and instruments |
 | `Test Logs TESTER 1/`, `Test Logs TESTER 2/` | The daily Excel files, kept between releases |
 

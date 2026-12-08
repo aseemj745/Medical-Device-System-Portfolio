@@ -134,6 +134,7 @@ Details for each system: [Pacemaker Tester](systems/pacemaker-tester/#release-to
 | Aug 2025 – Jan 2026 | DBS (deep brain stimulation) IPG test board, imported from OrCAD into Altium |
 | Sep 2025 – Jan 2026 | PIC18 firmware for the temporary pacemaker |
 | Oct 2025 | Burn‑in version 1: plain 24‑terminal L‑boards and a daisy‑chained control board, fabricated and tested |
+| Nov 2025 | Burn‑in control board v1.1 designed (an indicator LED on every channel), not fabricated |
 | Dec 2025 | **Burn‑in version 2**: relay L‑boards + external multiplexer board, fixing the shared‑reference errors of version 1 |
 | Jan 2026 | **Tester board rev 2.1**: single + dual chamber on one board |
 | Mar 2026 | Circuit Tester (QC2) in daily production use |

@@ -142,6 +142,24 @@ These samples keep the real log layout with placeholder data: every value, seria
 - **Daisy chain:** the same PCB was made for every board. The Arduino sat on the first one, and two side cables chained up to **4 boards**, which the Arduino scanned one after another.
 - **What went wrong:** because every pacemaker on a board shared the same reference, the readings were disturbed. The tester showed **absurd rate numbers and wrong pulse widths**, and **single‑ and dual‑chamber pacemakers could not be put on the same board**.
 
+<table>
+<tr>
+<td width="50%"><img src="../../images/burn-in/burn-in-v1-control-board-top.jpg" alt="Version 1 control board, top render"></td>
+<td width="50%"><img src="../../images/burn-in/burn-in-v1-control-board-bottom.jpg" alt="Version 1 control board, bottom render"></td>
+</tr>
+<tr>
+<td>Version 1 control board in Altium, top: DB25 input, 24 channels, Arduino Nano, BNC outputs to the scope and function generator</td>
+<td>Bottom side, with the P_IN / P_OUT connectors that chain the boards</td>
+</tr>
+</table>
+
+### Version 1.1 (November 2025): an LED on every channel, designed but not fabricated
+
+<img src="../../images/burn-in/burn-in-v1.1-control-board-top.jpg" width="60%" alt="Version 1.1 control board with LED indicators, top render">
+
+- The same control board with an **indicator LED on each of the 24 channels** (D1–D24, each with its own resistor).
+- Designed in November 2025 (silkscreen 21/11/2025) but **not fabricated**: version 2 followed a month later.
+
 ### Version 2 (December 2025): a relay for every pacemaker
 
 ![The relay burn-in board under development](../../images/burn-in/burn-in-v2-development.jpg)

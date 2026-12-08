@@ -10,7 +10,7 @@
 | | |
 |---|---|
 | **Status** | In daily production use, 2 stations |
-| **Devices** | Single‑chamber circuits (8820, 297) and dual‑chamber circuits (747R MVP) |
+| **Devices** | Circuits for single chamber and single chamber rate‑responsive pacemakers, and for dual chamber MVP pacemakers |
 | **Built with** | Python · PyVISA · pySerial · PyUSB · Nordic PPK2 API · threading · openpyxl · shared Arduino firmware · compiled to one `.exe` with Nuitka |
 | **Size** | ~8,300 lines of Python (shares the firmware and device link with the [Pacemaker Tester](../pacemaker-tester/)) |
 | **In production** | 400+ circuits tested |
@@ -96,13 +96,13 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 |---|---|---|
 | Launcher | `main.py` → **`Circuit Tester.exe`** | GUI launcher v1.0: test buttons per model, sensitivity selection, launches either station with live output. Each launch starts the same `.exe` again in tester mode, which decodes the test sequence and runs it |
 | | `START-PM-TESTER.bat` + `start_pm.ps1` | Console that lists every test key and the sensitivity sub‑options, for running from source on the development PC |
-| Test sequences | `TESTER_CKT_PINNR.py` → `.enc` | Single‑chamber circuits: 12 tests in a table |
+| Test sequences | `TESTER_CKT_SC.py` → `.enc` | Single‑chamber circuits: 12 tests in a table |
 | | `TESTER_CKT_DR_MVP.py` → `.enc` | Dual‑chamber circuits: 13 tests in a table, A and V channels |
 | Power & current | `Current_measurement_PPK2.py` | Power profiler as a programmable battery and µA meter; a lock file stops two stations from grabbing it at the same time during start‑up |
 | Device link | `serial_SMARTE_DR_wrapper.py`, `serial_crc_wrapper.py` | Same wand protocol as QC1, with extra telemetry‑error recovery |
-| Instruments | `pyvisa_OSC_DR_PINNR_wrapper.py`, `pyvisa_FG_wrapper.py`, `pyvisa_ARDUINO_wrapper.py`, `pyvisa_PSU_wrapper.py` | Scope, function generator, tester board, optional bench supply |
+| Instruments | `pyvisa_OSC_wrapper.py`, `pyvisa_FG_wrapper.py`, `pyvisa_ARDUINO_wrapper.py`, `pyvisa_PSU_wrapper.py` | Scope, function generator, tester board, optional bench supply |
 | Shared data | `Buffer_IO.py` | Device settings, code tables, current limits, Excel row map |
-| Reporting | `XLS_WRAPPER_PINNR_CKT.py`, `XLS_WRAPPER_DR_MVP_CKT.py` | The circuit QC form: a section per test with its own PASS/FAIL and time stamp |
+| Reporting | `XLS_WRAPPER_SC_CKT.py`, `XLS_WRAPPER_DR_MVP_CKT.py` | The circuit QC form: a section per test with its own PASS/FAIL and time stamp |
 | Configuration | `config_t1.txt` / `config_t2.txt` | Ports, scope address, function generator serial and power profiler port per station |
 | Build & release | `Encrypt.py` + `build.bat` | Encodes both test sequences into `.enc` files and compiles `main.py`, with the power‑profiler, instrument, device and report modules, into one `Circuit Tester.exe` (Nuitka). Then it collects the release folder ([how releases work](../../README.md#how-the-software-reaches-the-shop-floor)) |
 
@@ -135,8 +135,8 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 <td width="50%"><a href="../../images/gui/circuit-tester-dual-chamber-sensitivity-panel.png"><img src="../../images/gui/circuit-tester-sensitivity-dual-crop.png" alt="Sensitivity panel, dual chamber"></a></td>
 </tr>
 <tr>
-<td>Single chamber (Pinnacle 8820 / Pinnacle‑R 297): three sensing levels, each bipolar and unipolar</td>
-<td>Dual chamber (Charak 747R MVP): three atrial and three ventricular levels, each bipolar and unipolar</td>
+<td>Single chamber and single chamber rate‑responsive pacemakers: three sensing levels, each bipolar and unipolar</td>
+<td>Dual chamber MVP pacemaker: three atrial and three ventricular levels, each bipolar and unipolar</td>
 </tr>
 </table>
 
@@ -147,7 +147,7 @@ The production PC never holds the source. Its folder contains only:
 | File | What it is |
 |---|---|
 | `Circuit Tester.exe` | The GUI and all drivers, compiled |
-| `TESTER_CKT_PINNR.enc` | Single‑chamber circuit test sequence, encoded |
+| `TESTER_CKT_SC.enc` | Single‑chamber circuit test sequence, encoded |
 | `TESTER_CKT_DR_MVP.enc` | Dual‑chamber circuit test sequence, encoded |
 | `config_t1.txt`, `config_t2.txt` | Each station's ports, instruments and power profiler |
 | `QC2 Test Logs TESTER 1/`, `QC2 Test Logs TESTER 2/` | The daily Excel files, kept between releases |
