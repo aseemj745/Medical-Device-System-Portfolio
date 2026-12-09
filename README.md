@@ -180,7 +180,6 @@ images/                      ← photos, PCB renders, GUI screenshots, report pr
 ## Credits
 
 - The serial driver for the programming wand grew out of an earlier in‑house test framework (2020–21); the CRC module comes from it unchanged. All test sequences, instrument drivers, hardware, firmware, reporting and the systems around them are my work.
-- The burn‑in external board was co‑designed with a colleague (initials RS on the silkscreen).
 <!-- TODO: confirm the credits above and add names if you want -->
 
 <sub>Photos and screenshots are shown with identifying details (serial numbers, lot numbers, barcodes, documents) removed. The sample reports use the production formats with placeholder data only: every value, serial number, model name, date and time is anonymized or changed, and tolerances, battery voltages, lot numbers and document‑control numbers are hidden. They are not real test data.</sub>
