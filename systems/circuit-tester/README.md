@@ -29,7 +29,7 @@ A fault found after the circuit is welded inside its case wastes the battery, th
 | Pulse width | Three pulse lengths, both configurations, each channel |
 | Lead impedance | Real resistor loads switched in by relays (three values plus open circuit and short circuit); the device must measure each correctly |
 | Sensitivity | Three sensing levels per channel; the operator can choose which values and configurations to run |
-| Urgent Mode Test | The "urgent" safety mode a doctor can trigger must deliver the right pulse |
+| Urgent mode test | The "urgent" safety mode a doctor can trigger must deliver the right pulse |
 | Rate | Rate check at low energy, with impedance and low‑energy current |
 | Battery states | The power profiler lowers the supply voltage to beginning‑, elective‑replacement‑ and end‑of‑life levels; the device must report each state and switch mode |
 | Noise | Interference at two frequencies, each channel, both configurations |
