@@ -26,7 +26,7 @@ Each pacemaker passes through this test **four times**. By hand, an operator pro
 | Check | What it means in plain words | Single | Dual |
 |---|---|:---:|:---:|
 | Shipping‑mode check | The device must arrive with pacing switched off; a device that has reset itself is caught | ✓ | ✓ |
-| Battery | The battery voltage the device reports must be in range (one variant sets the limits by serial range, for a newer 3.1 V battery type) | ✓ | ✓ |
+| Battery | The battery voltage the device reports must be in range (one variant sets the limits by serial range, for a newer battery type) | ✓ | ✓ |
 | Amplitude & leakage | Pulse strength in both lead configurations, and no pulse may leak onto the wrong output | ✓ | ✓ |
 | Sensitivity | The function generator plays simulated heartbeats of rising size; the test finds the smallest one the pacemaker notices | ✓ | ✓ |
 | Rate | Pulses per minute | ✓ | ✓ |
