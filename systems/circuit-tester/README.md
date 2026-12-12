@@ -124,10 +124,7 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 
 **Output:** one Excel file per day, per model, per station (`DD-MM-YYYY_MODEL_T1.xlsx` or `_T2`), one column per circuit, with a PASS/FAIL row and a time stamp for every test section.
 
-![Circuit tester GUI](../../images/gui/circuit-tester-gui.png)
-*GUI launcher v1.0: tests per model (the sensitivity button opens value selection), two live output panes.*
-
-**Choosing sensitivity levels.** Clicking *Sensitivity* opens a panel. The operator ticks which sensing levels to run and in which lead configuration (bipolar, unipolar), or presses *Full Sensitivity* to run them all. A re‑test can then cover only the levels that failed. Click a picture to see the full window.
+**Choosing sensitivity levels.** In the GUI launcher (v1.0) the operator picks the tests for each model and launches either station. Clicking *Sensitivity* opens a panel. The operator ticks which sensing levels to run and in which lead configuration (bipolar, unipolar), or presses *Full Sensitivity* to run them all. A re‑test can then cover only the levels that failed. Click a picture to see the full window.
 
 <table>
 <tr>
@@ -139,6 +136,26 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 <td>Dual chamber MVP pacemaker: three atrial and three ventricular levels, each bipolar and unipolar</td>
 </tr>
 </table>
+
+### What the operator sees during a test
+
+The pictures below are the real GUI filled with **placeholder data**: the serial numbers are `SN-03` to `SN-05`, the readings use the same made‑up set values as the [sample reports](../../sample-reports/), and battery voltages are shown as "hidden".
+
+**While testing**
+
+![Circuit tester GUI: T1 running all tests, T2 finished a sensitivity re-test, placeholder data](../../images/gui/circuit-tester-gui-live.png)
+*T1 is running all tests on a single chamber circuit and has reached the sensitivity test. On T2 the operator pressed* Sensitivity *on the dual chamber card and chose only two levels: atrial 0.8 bipolar and ventricular 3.0 unipolar. The command is therefore `dc t2 s 0.8 bi 3.0 uni`, and only those two levels are measured.*
+
+**When the runs are finished**
+
+![Circuit tester GUI after the runs: T1 all tests passed, T2 stopped at an impedance failure, placeholder data](../../images/gui/circuit-tester-gui-results.png)
+*T1 passes every section and ends with **ALL TESTS PASSED**. On T2 one impedance reading (ventricle, unipolar, 1200 Ω test load) comes back as 1795, so the impedance section ends in **FAIL**. The run stops there and lists "FAILED TEST(S) ‑ IMPEDANCE TEST" with the model and serial number.*
+
+**How to read a pane**
+- Each test section prints its measured values, then the current the circuit draws, its own PASS or FAIL, and the time it finished. The same values and times go into the Excel file.
+- The run stops at the first section that fails, so a faulty circuit is flagged straight away.
+- Green lines are passes and red lines are failures. The last lines repeat the model and serial number, so the verdict can't be confused with the next circuit.
+- "✓ Test completed successfully" only means the run finished. The circuit's result is the ALL TESTS PASSED or FAILED TEST(S) line above it.
 
 ### Release to the production PC
 

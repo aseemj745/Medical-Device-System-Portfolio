@@ -151,8 +151,27 @@ The PC drives the tester board with short, human‑readable text commands, so ev
 
 **Output:** one Excel file per day, per model, per station (`DD-MM-YYYY_MODEL_T1.xlsx` or `_T2`) in the station's log folder, plus a backup copy. Each device is one column; failed values are shown in red.
 
-![Pacemaker tester GUI](../../images/gui/pacemaker-tester-gui.png)
-*GUI launcher v1.0: choose tests per model, launch either station, see both outputs side by side.*
+### What the operator sees during a test
+
+In the GUI launcher (v1.0) the operator chooses the stage and tests for each model and launches either station. Both stations run at the same time, each in its own output pane. The test sequence prints every reading as soon as it is measured, so the operator can follow the device from start to finish. The pictures below are the real GUI filled with **placeholder data**: the serial numbers are `SN-01` and `SN-02`, the readings use the same made‑up set values as the [sample reports](../../sample-reports/), and the battery voltage is shown as "hidden".
+
+**While testing**
+
+![Pacemaker tester GUI while two pacemakers are being tested, placeholder data](../../images/gui/pacemaker-tester-gui-live.png)
+*T1 is testing a single chamber rate‑responsive pacemaker and has reached the sensitivity test. T2 is testing a dual chamber pacemaker, and the line "A Channel ‑ BIPOLAR 0.8 ‑ Low Sensitivity" already shows that one atrial sensing level failed.*
+
+**When both runs are finished**
+
+![Pacemaker tester GUI after both runs: T1 PASS, T2 FAIL, placeholder data](../../images/gui/pacemaker-tester-gui-results.png)
+*T1 ends with **PASS**. T2 still runs every test, then ends with **FAIL** and "Failed Test/s: SENSITIVITY TEST", so the operator knows what to look at before a re‑test.*
+
+**How to read a pane**
+- The grey header shows the station and the command the GUI sent. For example, `sc t1 ooo 3 all` means single chamber, Tester 1, stage 3 (after epoxy, before burn‑in), all tests.
+- The model and serial number come from interrogating the pacemaker. The OOO check makes sure the pacemaker starts in its parked (OOO) mode, and at the end it is programmed back to OOO.
+- Each test prints "Started", then one line for each measured value, then "ended".
+- Green lines are passes, such as the battery check and the final PASS. Red lines are failures: FAIL and the list of failed tests.
+- At the end the verdict is printed next to the model, serial number and time, so it can't be mixed up with the next device. "✓ Completed successfully" only means the run finished. The device's result is the PASS or FAIL line above it.
+- Every value on screen is also written to that day's Excel file ([see the sample reports](../../sample-reports/)).
 
 ### Release to the production PC
 

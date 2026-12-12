@@ -183,8 +183,26 @@ These samples keep the real log layout with placeholder data: every value, seria
 | `START-PM-BURN-IN-TESTER.bat` + `start_pm.ps1` | Console launcher with the operator instructions, for running from source on the development PC |
 | `Encrypt.py` + `build.bat` | Encodes the burn‑in sequence into a `.enc` file and compiles the GUI and drivers into one `Burn In Tester.exe` (Nuitka) |
 
-![Burn-in tester GUI](../../images/gui/burn-in-tester-gui.png)
-*GUI launcher v1.0: two burn‑in testers (ports J1 + J3 and J2 + J4); run everything or pick channels for a re‑run; live output per tester.*
+### What the operator sees during a run
+
+The GUI launcher (v1.0) drives two burn‑in testers: Tester 1 on ports J1 + J3 and Tester 2 on ports J2 + J4. The operator can run every channel or pick channels for a re‑run, and each tester has its own live output pane. The pictures below are the real GUI filled with **placeholder data**. Ports, models and serial numbers are the ones in the [sample master sheet](../../sample-reports/#burn-in-system-one-master-sheet--one-log-per-pacemaker) (`SN-001` …). Readings use its made‑up set values, and dates are shown as "hidden".
+
+**While the oven is being tested**
+
+![Burn-in tester GUI while both testers run all channels, placeholder data](../../images/gui/burn-in-tester-gui-live.png)
+*Both testers are running* Run All *at the same time. T1 has just started on port J1. Each pacemaker gets its own block with its channel, model, serial number and burn‑in day, then amplitude, pulse width, sensitivity range and rate, then PASS or FAIL. T2 is part‑way through port J2 and has reached a dual chamber pacemaker. That pacemaker is tested as two channels, DC‑A for the atrium and DC‑V for the ventricle, which share one serial number and one Excel file.*
+
+**When the runs are finished**
+
+![Burn-in tester GUI after the runs, with a re-run of one failed channel, placeholder data](../../images/gui/burn-in-tester-gui-results.png)
+*At the end each tester lists the channels that failed. T1 lists J1‑27 (amplitude too low) and J1‑32 (low sensitivity). On T2, J4‑13 failed because its sensitivity was out of range, so the operator selected 13 in the J4 grid and pressed* Run Selected J4 Only*. The re‑run tests only that pacemaker, marks it "Day ‑ 4 Retest" and writes into the same day's column instead of starting a new one. It confirms the FAIL.*
+
+**How to read a pane**
+- The grey header shows the command the GUI sent: `run t1 all` covers both of T1's ports, and `run t2 j4 13` covers one channel.
+- There is one block per pacemaker, in the order of the master sheet. Channels marked DNP or left empty in the master sheet are skipped.
+- If the amplitude fails, the other checks are skipped and the pacemaker is marked FAIL straight away, as with J1‑27.
+- Each block's readings go into that pacemaker's own Excel file, and its PASS or FAIL goes into the day column of the master sheet.
+- "✓ Completed successfully" only means the run finished. The result is the list under FAILED (or ALL PASSED).
 
 ### Release to the production PC
 

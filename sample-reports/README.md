@@ -228,6 +228,16 @@ The last check before shipping. Each press of SPACE photographs the box label an
 
 ---
 
+## Device Log Converter: merged master workbook (demo)
+
+The [log converter](../systems/log-converter/) unpacks archived device logs, converts each log to Excel and merges them into `MASTER_LOG.xlsx`. This file comes from a demo run on placeholder logs. The program that converts each log is not part of this portfolio, so a stand‑in replaced it, and the columns are placeholders.
+
+![MASTER_LOG.xlsx from the demo run](../images/log-converter/master-log.png)
+
+[Download the Excel file](log-converter/MASTER_LOG.xlsx)
+
+---
+
 ## Files in this folder
 
 ```
@@ -247,6 +257,8 @@ sample-reports/
     J2-25_DC_SN-054.xlsx                                 one dual chamber (atrium + ventricle)
   final-pacer-logger/
     PACER_LOG.xlsx                                       23 boxes, single + dual chamber
+  log-converter/
+    MASTER_LOG.xlsx                                      demo run, 8 placeholder logs merged
 ```
 
 <sub>GitHub cannot preview Excel files: the images above are drawn from the sample files, and the download links give you the files themselves. All values are placeholders.</sub>

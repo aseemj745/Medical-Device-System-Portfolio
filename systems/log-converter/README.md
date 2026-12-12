@@ -31,6 +31,16 @@ flowchart LR
 - **Safe to run again:** logs that were already converted are skipped, and temporary folders are removed after each archive.
 - **Per‑archive error handling:** one broken archive or log is reported and skipped without stopping the batch.
 
+## Demo run
+
+This is the real script, run on a made‑up batch: two archives with ZIPs inside ZIPs (one three levels deep), holding eight placeholder `.iex` logs. Only the folder paths in the script were changed for the demo. The external log‑reader program is not part of this portfolio, so a small stand‑in takes its place and writes one placeholder row per log.
+
+![Console output of a demo run of the log converter](../../images/log-converter/console-run.png)
+*What the console shows: each archive is unpacked and every log is converted, except `SN-003_A.iex`, which is skipped by its name rule. The OUTPUT folder copies the archives' own folder structure, with spaces turned into underscores.*
+
+![MASTER_LOG.xlsx after the demo run](../../images/log-converter/master-log.png)
+*`MASTER_LOG.xlsx` after the run: one row per converted log, added under the existing header. The columns come from the stand‑in, not from the real reader.* [Download the demo file](../../sample-reports/log-converter/MASTER_LOG.xlsx)
+
 ## Code structure
 
 | Function | Job |

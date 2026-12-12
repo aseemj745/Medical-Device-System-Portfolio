@@ -70,8 +70,15 @@ flowchart TD
 
 ## Deployment
 
-![Final Pacer Logger GUI](../../images/gui/final-pacer-logger-gui.png)
-*GUI v1.0 at start‑up: type the batch's lot number and press Start, and the live camera appears on the right. Then press SPACE (or Capture) for each box and R to retest the last one. Results stream into the output log on the left.*
+In the GUI (v1.0) the operator types the batch's lot number and presses Start, and the live camera appears on the right. Then they press SPACE (or Capture) for each box, and R to retest the last one. Results stream into the output log on the left.
+
+![Final Pacer Logger while a lot is being checked, placeholder data](../../images/gui/final-pacer-logger-gui-running.jpg)
+*The GUI during a lot, with placeholder data (lot `LOT-01`). The camera view on the right is a real label photo with the serial number, barcode, lot and dates covered. For every box the output log shows:*
+- *the name of the saved photo;*
+- *the label data read from it: barcode, serial number, lot, expiry, manufacturing date and model;*
+- *PASS or FAIL.*
+
+*Box SN‑09 failed. The log lists each wrong setting with the value it found: atrial pacing polarity UNIPOLAR, and post‑pacing AV delay 170 instead of 160. The box is still written to the log, marked FAIL ("LOG SUCCESSFUL" means the row was saved). Settings follow the made‑up values of the [sample log](../../sample-reports/#final-pacer-logger-one-row-for-every-box).*
 
 **Output:** one master `PACER_LOG.xlsx` (27 columns: date, time, photo name, label fields, every device setting, result) and a `PACER CAPTURE LOG` folder with every label photo, so any shipped box can be traced back to its picture.
 
