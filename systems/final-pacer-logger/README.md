@@ -78,7 +78,7 @@ In the GUI (v1.0) the operator types the batch's lot number and presses Start, a
 - *the label data read from it: barcode, serial number, lot, expiry, manufacturing date and model;*
 - *PASS or FAIL.*
 
-*Box SN‑09 failed. The log lists each wrong setting with the value it found: atrial pacing polarity UNIPOLAR, and post‑pacing AV delay 170 instead of 160. The box is still written to the log, marked FAIL ("LOG SUCCESSFUL" means the row was saved). Settings follow the made‑up values of the [sample log](../../sample-reports/#final-pacer-logger-one-row-for-every-box).*
+*Box SN‑09 failed. The log lists each wrong setting, with only the value it found in red: atrial pacing polarity UNIPOLAR, and post‑pacing AV delay 170 instead of 160. The box is still written to the log, marked FAIL ("LOG SUCCESSFUL" means the row was saved). Settings follow the made‑up values of the [sample log](../../sample-reports/#final-pacer-logger-one-row-for-every-box).*
 
 **Output:** one master `PACER_LOG.xlsx` (27 columns: date, time, photo name, label fields, every device setting, result) and a `PACER CAPTURE LOG` folder with every label photo, so any shipped box can be traced back to its picture.
 

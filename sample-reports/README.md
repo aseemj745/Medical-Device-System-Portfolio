@@ -228,6 +228,16 @@ The last check before shipping. Each press of SPACE photographs the box label an
 
 ---
 
+## Battery Tester: one file per lot (demo)
+
+The [battery tester](../systems/battery-tester/) writes one Excel file per lot, with a column pair for every stage (PRE1, POST1, …). This file comes from a demo run with a simulated battery board: 16 batteries, with POST1 taken 3 h 12 min after PRE1 (the batteries stay on the 100 kΩ load for at least 3 hours). A voltage outside the pass window is shown in red, here battery 4 after the load period. All voltages, including the nominal voltage in the title, are placeholders.
+
+![Battery log from the demo run](../images/battery-tester/battery-log.png)
+
+[Download the Excel file](battery-tester/Battery_Measurements_HCB_LOT-01.xlsx)
+
+---
+
 ## Device Log Converter: merged master workbook (demo)
 
 The [log converter](../systems/log-converter/) unpacks archived device logs, converts each log to Excel and merges them into `MASTER_LOG.xlsx`. This file comes from a demo run on placeholder logs. The program that converts each log is not part of this portfolio, so a stand‑in replaced it, and the columns are placeholders.
@@ -257,6 +267,8 @@ sample-reports/
     J2-25_DC_SN-054.xlsx                                 one dual chamber (atrium + ventricle)
   final-pacer-logger/
     PACER_LOG.xlsx                                       23 boxes, single + dual chamber
+  battery-tester/
+    Battery_Measurements_HCB_LOT-01.xlsx                 demo lot, PRE1 + POST1, 16 batteries
   log-converter/
     MASTER_LOG.xlsx                                      demo run, 8 placeholder logs merged
 ```

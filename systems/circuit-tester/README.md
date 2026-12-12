@@ -56,7 +56,7 @@ flowchart LR
     CKT(("Bare circuit"))
   end
   PC --> PPK
-  PPK -->|"2.85 V … end‑of‑life voltage<br/>current in µA"| CKT
+  PPK -->|"normal … end‑of‑life voltage<br/>current in µA"| CKT
   PC --> WAND
   WAND -->|"telemetry"| CKT
   PC --> OSC
@@ -73,7 +73,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  S["Start: station + tests<br/>e.g. all · or p i b · or s 1.5 bi"] --> I["Power the circuit at 2.85 V<br/>Read it through the wand"]
+  S["Start: station + tests<br/>e.g. all · or p i b · or s 2.0 bi"] --> I["Power the circuit from the power profiler<br/>Read it through the wand"]
   I --> L{"Next test in the table?"}
   L -->|"yes"| T["Run the test"]
   T --> C["Measure current draw"]
@@ -108,7 +108,7 @@ Every test returns one of three answers: **pass**, **fail but safe to continue**
 
 ### Engineering choices worth noting
 
-- **Choose exactly what to re‑test.** `s 1.5 bi 2.5 uni` runs only those sensitivity values and configurations; `p i b` runs pulse width, impedance and battery.
+- **Choose exactly what to re‑test.** `s 2.0 bi 3.0 uni` runs only those sensitivity values and configurations; `p i b` runs pulse width, impedance and battery.
 - **Parallel measurement.** In the high‑energy test, a background thread records current for 60 seconds while the main thread measures rate, amplitude and pulse width.
 - **Current limits that follow the device.** In rate response, the allowed current is chosen from the rate the circuit actually reached.
 - **Clean power switching.** Sensitivity and noise tests switch the circuit to its own battery input and turn the simulator off, so supply noise cannot fake a heartbeat.
@@ -154,8 +154,19 @@ The pictures below are the real GUI filled with **placeholder data**: the serial
 **How to read a pane**
 - Each test section prints its measured values, then the current the circuit draws, its own PASS or FAIL, and the time it finished. The same values and times go into the Excel file.
 - The run stops at the first section that fails, so a faulty circuit is flagged straight away.
-- Green lines are passes and red lines are failures. The last lines repeat the model and serial number, so the verdict can't be confused with the next circuit.
+- Green lines are passes. When a reading fails, only its value turns red (for example 1795 on a 1200 Ω load), so the operator sees straight away which reading failed. The section's FAIL and the FAILED TEST(S) line are red too. The last lines repeat the model and serial number, so the verdict can't be confused with the next circuit.
 - "✓ Test completed successfully" only means the run finished. The circuit's result is the ALL TESTS PASSED or FAILED TEST(S) line above it.
+
+### Failures and re‑tests
+
+![Circuit tester GUI showing two failures and how each is repeated, placeholder data](../../images/gui/circuit-tester-gui-retest.png)
+*Two re‑tests that cover only what failed. On T1 a single chamber circuit (SN‑06) passes amplitude, pulse width and impedance. At sensitivity, the 4.0 bipolar level reads "Out of range ‑ Low Sensitivity ‑ 2.6", so the run stops with FAILED TEST(S) ‑ SENSITIVITY TEST. The operator opens the Sensitivity panel, ticks only 4.0 bipolar and launches again (`sc t1 s 4.0 bi`), and that one level now passes. On T2 the dual chamber circuit from the run above (SN‑04) failed impedance. The operator selects only* Impedance *and relaunches (`dc t2 i`), and all 20 impedance readings pass.*
+
+**How a test is repeated**
+1. Read the red value and the FAILED TEST(S) line to see what failed.
+2. Check the circuit's seating on the pogo pins if needed.
+3. Select only the failed test, or only the failed sensitivity levels in the panel, and launch the same station again.
+4. A run of selected tests writes into the same column of that day's Excel form, so the circuit keeps one column. A full All Tests run starts a new column.
 
 ### Release to the production PC
 

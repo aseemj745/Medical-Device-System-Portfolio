@@ -200,6 +200,7 @@ The GUI launcher (v1.0) drives two burn‑in testers: Tester 1 on ports J1 + J3 
 **How to read a pane**
 - The grey header shows the command the GUI sent: `run t1 all` covers both of T1's ports, and `run t2 j4 13` covers one channel.
 - There is one block per pacemaker, in the order of the master sheet. Channels marked DNP or left empty in the master sheet are skipped.
+- When a reading fails, only its value turns red, for example the amplitude of J1‑27 or "OUT OF RANGE ‑ (HIGH SENSITIVITY)" on J4‑13.
 - If the amplitude fails, the other checks are skipped and the pacemaker is marked FAIL straight away, as with J1‑27.
 - Each block's readings go into that pacemaker's own Excel file, and its PASS or FAIL goes into the day column of the master sheet.
 - "✓ Completed successfully" only means the run finished. The result is the list under FAILED (or ALL PASSED).

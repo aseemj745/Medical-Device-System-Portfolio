@@ -30,10 +30,10 @@ New to pacemakers? Start with **[How a pacemaker is built, and where my tools ch
 | [**Circuit Tester (QC2)**](systems/circuit-tester/) | Tests bare pacemaker circuits before assembly and measures current draw after every test | In production · 2 stations |
 | [**Burn‑In System**](systems/burn-in-system/) | Checks up to 128 pacemakers inside a 37 °C oven, every day, without opening the door | In production |
 | [**Final Pacer Logger**](systems/final-pacer-logger/) | A camera reads the box label, the wand reads the device inside; both must match before shipping | In production |
-| [**Battery Tester**](systems/battery-tester/) | 16‑channel drain test for incoming pacemaker batteries, lot by lot | In use |
+| [**Battery Tester**](systems/battery-tester/) | 16‑channel drain test for incoming pacemaker batteries, lot by lot: measured before and after at least 3 hours on a 100 kΩ load | In use |
 | [**Device Log Converter**](systems/log-converter/) | Unpacks nested ZIP archives of device logs and merges them into one Excel master | In use |
 | [**Hardware designs**](hardware/) | 15 PCBs: tester boards, burn‑in boards, programming wand, BLE pacer, DBS test board, ASIC jig and more | Fabricated / designed |
-| [**Sample reports**](sample-reports/) | Excel files in the exact format the testers and the shipping logger write, for every pacemaker type, with failures in red (placeholder data) | 12 files to download |
+| [**Sample reports**](sample-reports/) | Excel files in the exact format the testers and the shipping logger write, for every pacemaker type, with failures in red (placeholder data) | 13 files to download |
 
 ### By the numbers
 

@@ -169,9 +169,20 @@ In the GUI launcher (v1.0) the operator chooses the stage and tests for each mod
 - The grey header shows the station and the command the GUI sent. For example, `sc t1 ooo 3 all` means single chamber, Tester 1, stage 3 (after epoxy, before burn‑in), all tests.
 - The model and serial number come from interrogating the pacemaker. The OOO check makes sure the pacemaker starts in its parked (OOO) mode, and at the end it is programmed back to OOO.
 - Each test prints "Started", then one line for each measured value, then "ended".
-- Green lines are passes, such as the battery check and the final PASS. Red lines are failures: FAIL and the list of failed tests.
+- Green lines are passes, such as the battery check and the final PASS. When a reading fails, only its value turns red (for example "Low Sensitivity ‑ 0.4"), so the operator sees straight away which reading failed and by how much. The final FAIL and the list of failed tests are red too.
 - At the end the verdict is printed next to the model, serial number and time, so it can't be mixed up with the next device. "✓ Completed successfully" only means the run finished. The device's result is the PASS or FAIL line above it.
 - Every value on screen is also written to that day's Excel file ([see the sample reports](../../sample-reports/)).
+
+### Failures and re‑tests
+
+![Pacemaker tester GUI showing two failures and how each is repeated, placeholder data](../../images/gui/pacemaker-tester-gui-retest.png)
+*Two ways to repeat a test. On T1 a single chamber pacemaker (SN‑03) reads 4.31 for bipolar amplitude. When the amplitude fails, the tester skips every other test and ends with FAIL. The operator re‑seats the pacemaker and runs All Tests again; the new run is in progress and the amplitude now passes. On T2 the dual chamber pacemaker from the run above (SN‑02) failed one sensitivity level. The operator selects only* Sensitivity *on the dual chamber card and launches T2 again. The command becomes `dc t2 ooo 3 s`, only the sensitivity levels are measured, and this time they all pass.*
+
+**How a test is repeated**
+1. Read the red value and the "Failed Test/s" line to see what failed.
+2. Re‑seat the pacemaker or check the wand if needed.
+3. Either select only the failed test (or tests) on the same card, or keep All Tests, and launch the same station again.
+4. A run of only the selected tests writes into the same column of that day's Excel form, so the device keeps one column. A full All Tests run starts a new column, and the form then shows the failed attempt and the re‑test side by side.
 
 ### Release to the production PC
 
@@ -208,7 +219,7 @@ The production PC never holds the source. Its folder contains only:
 | Tester board rev 2.1 (Jan 2026) | Single + dual chamber, separate atrial and ventricular load banks, signal routing for AV‑delay tests ([board](../../hardware/#tester-board-rev-21-dual-chamber)) |
 | Final combined tester (Apr 2026) | One code base for all models and both stations; config files per station; MVP support |
 | GUI launcher and compiled release (May 2026) | GUI v1.0 and all drivers compiled into one `.exe`; test sequences shipped encoded; source kept on the development PC |
-| 3.1 V battery variant | Same tester; battery limits chosen automatically from the serial‑number range |
+| Second battery variant | Same tester; battery limits chosen automatically from the serial‑number range |
 | Experiment: binary‑search sensitivity | A faster way to find the sensing threshold by halving the search range; kept as an experiment |
 
 **In production** on both stations: 1000+ pacemakers tested.

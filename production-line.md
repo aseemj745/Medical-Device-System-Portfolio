@@ -8,7 +8,7 @@ A pacemaker is a small battery‑powered device implanted under the skin. Thin w
 
 ```mermaid
 flowchart TD
-  A["1 · Battery arrives"] -->|"Battery Tester<br/>drain test, before and after"| B["2 · Electronic circuit is built"]
+  A["1 · Battery arrives"] -->|"Battery Tester<br/>drain test: before and after<br/>at least 3 h on load"| B["2 · Electronic circuit is built"]
   B -->|"Circuit Tester · QC2<br/>up to 13 electrical tests + current draw"| C["3 · Circuit and battery joined"]
   C -->|"Pacemaker Tester · QC1<br/>stage 1"| D["4 · Metal case welded shut<br/>and leak‑tested"]
   D -->|"Pacemaker Tester · QC1<br/>stage 2"| E["5 · Connector header added<br/>(epoxy)"]
